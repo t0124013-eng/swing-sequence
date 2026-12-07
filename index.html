@@ -36,6 +36,9 @@
 
   /* ステッパー */
   .stepper { max-width:1180px; margin:0 auto; display:flex; padding:0 10px 12px; gap:4px; }
+  body.compact .appbar-in { display:none; }
+  body.compact .stepper { padding-top:calc(12px + env(safe-area-inset-top, 0px)); }
+  body.compact .split .sticky { top:76px; }
   .stepper .st { flex:1; text-align:center; font-size:11px; color:rgba(255,255,255,.55); position:relative; padding-top:24px; }
   .stepper .st::before { content:attr(data-n); position:absolute; top:0; left:50%; transform:translateX(-50%); width:20px; height:20px; border-radius:50%; background:rgba(255,255,255,.15); color:rgba(255,255,255,.8); font-size:11px; line-height:20px; font-weight:700; }
   .stepper .st::after { content:""; position:absolute; top:10px; left:calc(50% + 14px); right:calc(-50% + 14px); height:2px; background:rgba(255,255,255,.15); }
@@ -82,6 +85,8 @@
   .stage { position:relative; background:#0b0f17; border-radius:14px; overflow:hidden; touch-action:none; }
   .stage video { width:100%; max-height:62vh; display:block; margin:0 auto; object-fit:contain; }
   .stage canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+  .crop-state { margin-top:10px; font-size:13px; font-weight:700; color:var(--navy2); background:#f6f8fb; border-radius:10px; padding:9px 12px; text-align:center; }
+  .crop-state.on { background:#fff8db; color:#7a5b00; }
   .stage .badge { position:absolute; left:10px; top:10px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; padding:4px 9px; border-radius:20px; font-variant-numeric:tabular-nums; pointer-events:none; }
   #videoHolder { position:fixed; right:0; bottom:0; width:2px; height:2px; opacity:.01; pointer-events:none; overflow:hidden; }
 
@@ -106,11 +111,13 @@
   .btn.wide { width:100%; }
   .btn.big { min-height:54px; font-size:16px; border-radius:14px; }
   .btn.on { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .marks { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
-  .mark { border-radius:14px; padding:12px; border:2px solid var(--line); background:#fff; text-align:left; }
-  .mark .k { font-size:11px; color:var(--muted); font-weight:700; }
-  .mark .v { font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--navy2); }
-  .mark .a { margin-top:8px; }
+  .card.one { max-width:760px; margin:0 auto; }
+  .card.one .stage video { max-height:52vh; }
+  .marks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .mark { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border-radius:12px; padding:8px 6px; min-height:56px; border:none; background:var(--red); color:#fff; font:inherit; cursor:pointer; }
+  .mark:active { transform:scale(.97); }
+  .mark .k { font-size:12px; font-weight:700; opacity:.9; white-space:nowrap; }
+  .mark .v { font-size:18px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.2; }
   .summary { display:flex; justify-content:space-between; align-items:center; background:#f6f8fb; border-radius:12px; padding:10px 14px; margin-top:10px; font-size:13px; }
   .summary b { font-size:16px; color:var(--red); }
 
@@ -156,6 +163,7 @@
   /* ---------- 下部バー ---------- */
   .actionbar { position:fixed; left:0; right:0; bottom:calc(var(--tab-h) + var(--safe-b)); z-index:15; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); }
   .actionbar-in { max-width:1180px; margin:0 auto; padding:10px 14px; display:grid; grid-template-columns:1fr 2fr; gap:10px; }
+  .actionbar.single .actionbar-in { grid-template-columns:minmax(0, 420px); justify-content:center; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; z-index:16; background:#fff; border-top:1px solid var(--line); padding-bottom:var(--safe-b); }
   .tabbar-in { max-width:560px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; height:var(--tab-h); }
   .tab { border:none; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:700; color:#9aa3af; }
@@ -320,41 +328,29 @@
 
     <!-- 2 範囲 -->
     <section class="screen" data-step="2">
-      <div class="split">
-        <div class="card sticky">
-          <div class="stage" id="stage2"></div>
-          <div class="timeline">
-            <div class="track"></div>
-            <div class="sel" id="selBar"></div>
-            <div class="flag" id="flagS">始まり</div>
-            <div class="flag" id="flagE">終わり</div>
-            <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="再生位置">
-          </div>
-          <div class="ctrl">
-            <button class="btn" data-step-f="-5" aria-label="5コマ戻る">«</button>
-            <button class="btn" data-step-f="-1" aria-label="1コマ戻る">‹ 1</button>
-            <button class="btn dark" id="playBtn" aria-label="スロー再生">▶</button>
-            <button class="btn" data-step-f="1" aria-label="1コマ進む">1 ›</button>
-            <button class="btn" data-step-f="5" aria-label="5コマ進む">»</button>
-          </div>
+      <div class="card one">
+        <h2>始まりと終わりを決める</h2>
+        <p class="lead">バーを動かして、構えに入るところで「始まり」、振り終わったところで「終わり」をタップ。▶ は範囲内を1/4スローで再生します。</p>
+        <div class="stage" id="stage2"></div>
+        <div class="timeline">
+          <div class="track"></div>
+          <div class="sel" id="selBar"></div>
+          <div class="flag" id="flagS">始まり</div>
+          <div class="flag" id="flagE">終わり</div>
+          <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="再生位置">
         </div>
-        <div class="card">
-          <h2>始まりと終わりを決める</h2>
-          <p class="lead">バーを動かして、構えに入るところで「始まり」、フォロースルーが終わるところで「終わり」を押します。▶ は範囲内を1/4スローで繰り返し再生します。</p>
-          <div class="marks">
-            <div class="mark">
-              <div class="k">始まり</div>
-              <div class="v" id="startLabel">--</div>
-              <button class="btn wide a red" id="setStart">ここにする</button>
-            </div>
-            <div class="mark">
-              <div class="k">終わり</div>
-              <div class="v" id="endLabel">--</div>
-              <button class="btn wide a red" id="setEnd">ここにする</button>
-            </div>
-          </div>
-          <div class="summary"><span>使う長さ</span><b id="durLabel">--</b></div>
+        <div class="ctrl">
+          <button class="btn" data-step-f="-5" aria-label="5コマ戻る">«</button>
+          <button class="btn" data-step-f="-1" aria-label="1コマ戻る">‹ 1</button>
+          <button class="btn dark" id="playBtn" aria-label="スロー再生">▶</button>
+          <button class="btn" data-step-f="1" aria-label="1コマ進む">1 ›</button>
+          <button class="btn" data-step-f="5" aria-label="5コマ進む">»</button>
         </div>
+        <div class="marks">
+          <button class="mark" id="setStart"><span class="k">▼ ここを始まりに</span><span class="v" id="startLabel">--</span></button>
+          <button class="mark" id="setEnd"><span class="k">▼ ここを終わりに</span><span class="v" id="endLabel">--</span></button>
+        </div>
+        <div class="summary"><span>使う長さ</span><b id="durLabel">--</b></div>
       </div>
     </section>
 
@@ -362,7 +358,8 @@
     <section class="screen" data-step="3">
       <div class="split">
         <div class="card sticky">
-          <div class="stage" id="stage3"><canvas id="overlay"></canvas><div class="badge" id="cropBadge">全体を使用中</div></div>
+          <div class="stage" id="stage3"><canvas id="overlay"></canvas></div>
+          <div class="crop-state" id="cropBadge">全体を使用中</div>
         </div>
         <div class="card">
           <h2>選手の周りを切り抜く</h2>
@@ -564,6 +561,7 @@
     if (!canGo(n)) return;
     if (S.step === 2) stopPlay();
     S.step = n; S.maxStep = Math.max(S.maxStep, n);
+    document.body.classList.toggle('compact', n >= 2);
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', +s.dataset.step === n));
     document.querySelectorAll('#stepper .st').forEach((el, i) => {
       el.classList.toggle('now', i + 1 === n);
@@ -581,7 +579,8 @@
   }
   function updateActions() {
     const back = $('backBtn'), next = $('nextBtn');
-    back.style.visibility = S.step === 1 ? 'hidden' : '';
+    back.style.display = S.step === 1 ? 'none' : '';
+    $('actionbar').classList.toggle('single', S.step === 1);
     $('actionbar').classList.toggle('hidden', S.step === 5 || !$('viewLib').classList.contains('hidden'));
     const labels = { 1: '次へ：範囲を決める', 2: '次へ：切り抜き', 3: '次へ：仕上げ', 4: '次へ：保存' };
     if (S.step === 1 && !video.duration) { next.textContent = '動画を選ぶ'; next.disabled = false; }
@@ -598,6 +597,7 @@
     $('viewCreate').classList.toggle('hidden', lib);
     $('viewLib').classList.toggle('hidden', !lib);
     $('stepper').classList.toggle('hidden', lib);
+    document.body.classList.toggle('compact', !lib && S.step >= 2);
     $('main').classList.toggle('lib', lib);
     $('tabCreate').classList.toggle('on', !lib);
     $('tabLib').classList.toggle('on', lib);
@@ -725,7 +725,8 @@
   });
   $('resetCrop').onclick = () => { S.crop = null; S.dirty = true; drawOverlay(); drawCropBadge(); };
   function drawCropBadge() {
-    $('cropBadge').textContent = S.crop ? `切り抜き ${Math.round(S.crop.w)}×${Math.round(S.crop.h)}` : '全体を使用中（なぞって囲めます）';
+    $('cropBadge').textContent = S.crop ? `✂ 黄色の枠の中を使います（${Math.round(S.crop.w)}×${Math.round(S.crop.h)}）` : '今は動画全体を使います。動画の上をなぞると切り抜けます';
+    $('cropBadge').classList.toggle('on', !!S.crop);
   }
   function drawOverlay() {
     const W = overlay.width, H = overlay.height;
