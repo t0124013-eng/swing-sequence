@@ -194,12 +194,19 @@
   .ana-feats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 14px; }
   .ana-feats div { background:#f6f8fb; border-radius:12px; padding:10px 6px; font-size:12px; text-align:center; font-weight:700; color:#374151; }
   .ana-feats b { display:block; font-size:22px; margin-bottom:2px; }
-  .ana-view { position:relative; background:#0b0f17; border-radius:12px; overflow:hidden; }
+  .ana-view { position:relative; background:#0b0f17; border-radius:12px; overflow:hidden; width:fit-content; max-width:100%; margin:0 auto; }
   .ana-view canvas { max-width:100%; max-height:56vh; display:block; margin:0 auto; }
-  .ana-time { position:absolute; left:10px; top:10px; background:rgba(0,0,0,.65); color:#fff; font-size:13px; font-weight:700; padding:4px 10px; border-radius:20px; font-variant-numeric:tabular-nums; }
+  .ana-time { position:absolute; left:10px; bottom:24px; white-space:nowrap; background:rgba(0,0,0,.65); color:#fff; font-size:13px; font-weight:700; padding:4px 10px; border-radius:20px; font-variant-numeric:tabular-nums; }
   .ana-time.imp { background:var(--red); }
   .ana-seek { width:100%; margin:12px 0 6px; accent-color:var(--navy2); }
   .ctrl3 { display:grid; grid-template-columns:1fr 2fr 1fr; gap:8px; }
+  .vt-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+  .vt { display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px; border-radius:12px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; font-weight:700; color:var(--muted); cursor:pointer; }
+  .vt i { width:30px; height:18px; border-radius:10px; background:#cdd3dc; position:relative; flex:none; transition:.2s; }
+  .vt i::after { content:""; position:absolute; left:2px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:.2s; }
+  .vt.on { color:var(--navy); border-color:#bfe6e0; background:#f2fbf9; }
+  .vt.on i { background:var(--ok); }
+  .vt.on i::after { transform:translateX(12px); }
   .metrics { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
   .met { background:#f6f8fb; border-radius:12px; padding:10px 12px; }
   .met .mk { font-size:12px; color:var(--muted); font-weight:700; }
@@ -213,6 +220,48 @@
   .chart .lg { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#4b5563; }
   .chart .lg i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:4px; vertical-align:middle; }
   .note { font-size:12px; color:var(--muted); margin:10px 0 0; line-height:1.6; }
+
+  /* ---------- 分析中HUD ---------- */
+  #anaHud { position:fixed; inset:0; z-index:90; background:radial-gradient(ellipse at 50% 35%, #12305a 0%, #0a1426 55%, #050a14 100%); color:#cfe3ff; font-family:"SF Mono",Menlo,Consolas,monospace; display:flex; flex-direction:column; overflow:hidden; padding:max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); animation:fade .25s ease; }
+  #anaHud .h-grid { position:absolute; inset:-50%; background-image:linear-gradient(rgba(80,160,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(80,160,255,.07) 1px, transparent 1px); background-size:32px 32px; transform:perspective(600px) rotateX(55deg) translateY(-8%); animation:gridmove 4s linear infinite; pointer-events:none; }
+  #anaHud .h-top { position:relative; display:flex; justify-content:space-between; font-size:10px; letter-spacing:.16em; color:rgba(127,209,255,.8); line-height:1.6; }
+  #anaHud .h-top span { color:rgba(160,205,255,.5); }
+  #anaHud .h-top .h-eng { color:rgba(127,209,255,.8); }
+  #anaHud .h-spark-l b { font-weight:400; }
+  #anaHud .h-rec { text-align:right; }
+  #anaHud .h-rec i { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ff4d5e; margin-right:6px; box-shadow:0 0 8px #ff4d5e; animation:blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+  #anaHud .h-main { position:relative; flex:1; min-height:0; display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; margin-top:10px; }
+  @media (min-width: 760px) { #anaHud .h-main { flex-direction:row; gap:34px; } }
+  #anaHud .h-frame { position:relative; flex:none; background:#02060d; border:1px solid rgba(127,209,255,.25); box-shadow:0 0 40px rgba(40,140,255,.15), inset 0 0 30px rgba(0,0,0,.6); }
+  #anaHud .h-frame canvas { display:block; max-width:min(86vw, 560px); max-height:46vh; }
+  @media (min-width: 760px) { #anaHud .h-frame canvas { max-height:72vh; max-width:52vw; } }
+  #anaHud .h-scan { position:absolute; left:0; right:0; height:2px; top:0; background:linear-gradient(90deg, transparent, #7fd1ff, transparent); box-shadow:0 0 14px #7fd1ff; animation:vscan 1.6s ease-in-out infinite alternate; opacity:.85; }
+  @keyframes vscan { from { top:0; } to { top:calc(100% - 2px); } }
+  #anaHud .h-br { position:absolute; width:18px; height:18px; border:2px solid #7fd1ff; }
+  #anaHud .h-br.a { top:-6px; left:-6px; border-right:none; border-bottom:none; }
+  #anaHud .h-br.b { top:-6px; right:-6px; border-left:none; border-bottom:none; }
+  #anaHud .h-br.c { bottom:-6px; left:-6px; border-right:none; border-top:none; }
+  #anaHud .h-br.d { bottom:-6px; right:-6px; border-left:none; border-top:none; }
+  #anaHud .h-tag { position:absolute; left:8px; bottom:8px; font-size:10px; letter-spacing:.12em; background:rgba(5,10,20,.75); border:1px solid rgba(127,209,255,.35); color:#7fd1ff; padding:3px 7px; }
+  #anaHud .h-side { width:min(86vw, 380px); flex:none; }
+  #anaHud .h-title { font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; font-weight:800; font-size:20px; color:#fff; letter-spacing:.04em; text-shadow:0 0 16px rgba(127,209,255,.5); }
+  #anaHud .h-title::after { content:"_"; animation:blink 1s steps(2) infinite; color:#7fd1ff; margin-left:2px; }
+  #anaHud .h-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; font-size:9px; letter-spacing:.14em; color:rgba(160,205,255,.7); }
+  #anaHud .h-stats div { border:1px solid rgba(127,209,255,.2); background:rgba(127,209,255,.05); padding:6px 8px; }
+  #anaHud .h-stats b { display:block; font-size:16px; color:#fff; letter-spacing:0; margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #anaHud .h-spark-l { margin-top:14px; font-size:9px; letter-spacing:.16em; color:rgba(127,209,255,.8); display:flex; justify-content:space-between; }
+  #anaHud .h-spark-l span { font-family:-apple-system,"Hiragino Sans",sans-serif; letter-spacing:.04em; color:rgba(160,205,255,.55); }
+  #anaHud .h-spark { width:100%; height:64px; display:block; margin-top:4px; border:1px solid rgba(127,209,255,.15); background:rgba(127,209,255,.03); }
+  #anaHud .h-log { margin-top:12px; font-size:11px; line-height:1.85; min-height:84px; }
+  #anaHud .h-log div { animation:fadein .25s ease; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #anaHud .h-log .ok { color:#5dffb0; float:right; }
+  #anaHud .h-log .run { color:#ffd60a; float:right; }
+  #anaHud .h-prog { height:4px; background:rgba(127,209,255,.15); margin-top:10px; overflow:hidden; }
+  #anaHud .h-prog i { display:block; height:100%; width:0; background:linear-gradient(90deg,#7fd1ff,#ffd60a); box-shadow:0 0 10px #7fd1ff; transition:width .2s; }
+  #anaHud .h-pct { display:flex; justify-content:space-between; align-items:baseline; margin-top:6px; font-size:10px; color:rgba(160,205,255,.55); font-family:-apple-system,"Hiragino Sans",sans-serif; }
+  #anaHud .h-pct #hPct { font-family:"SF Mono",Menlo,monospace; font-size:22px; font-weight:700; color:#fff; }
+  @media (prefers-reduced-motion: reduce) { #anaHud *, #anaHud { animation:none !important; } }
 
   /* ---------- オープニング ---------- */
   #splash { position:fixed; inset:0; z-index:100; background:radial-gradient(ellipse at 50% 40%, #12305a 0%, #0a1426 55%, #050a14 100%); color:#cfe3ff; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; cursor:pointer; transition:opacity .5s ease, visibility .5s; font-family:"SF Mono",Menlo,Consolas,monospace; }
@@ -422,6 +471,11 @@
               <button class="btn dark" id="anaPlay">▶ スロー再生</button>
               <button class="btn" id="anaNext" aria-label="次のコマ">›</button>
             </div>
+            <div class="vt-row">
+              <button class="vt on" id="vtSkel" aria-pressed="true"><i></i>骨格</button>
+              <button class="vt on" id="vtNum" aria-pressed="true"><i></i>数値</button>
+              <button class="vt on" id="vtHead" aria-pressed="true"><i></i>頭の軌跡</button>
+            </div>
             <button class="btn wide" id="anaImp" style="margin-top:8px">インパクト（推定）の瞬間へ</button>
           </div>
           <div class="col">
@@ -558,6 +612,35 @@
 </nav>
 
 <div id="videoHolder"><video id="video" playsinline muted preload="auto"></video></div>
+<div id="anaHud" class="hidden" aria-live="polite">
+  <div class="h-grid"></div>
+  <div class="h-top">
+    <div><span class="h-eng" id="hEng">POSE ANALYSIS ENGINE</span><br><span>ON-DEVICE ／ NO UPLOAD</span></div>
+    <div class="h-rec"><i></i><span class="h-eng" id="hMode">ANALYZING</span><br><span id="hClock">00:00.0</span></div>
+  </div>
+  <div class="h-main">
+    <div class="h-frame" id="hFrameBox">
+      <canvas id="hCanvas"></canvas>
+      <div class="h-scan"></div>
+      <span class="h-br a"></span><span class="h-br b"></span><span class="h-br c"></span><span class="h-br d"></span>
+      <div class="h-tag" id="hTag">INITIALIZING</div>
+    </div>
+    <div class="h-side">
+      <div class="h-title" id="hTitle">分析エンジンを起動中</div>
+      <div class="h-stats">
+        <div><span id="hL1">FRAME</span><b id="hF">--</b></div>
+        <div><span id="hL2">DETECT</span><b id="hD">--</b></div>
+        <div><span id="hL3">JOINTS</span><b id="hJ">--</b></div>
+        <div>ETA<b id="hE">--</b></div>
+      </div>
+      <div class="h-spark-l"><b id="hSL">WRIST TRACE</b><span id="hSJ">手の軌跡（高さ）</span></div>
+      <canvas class="h-spark" id="hSpark"></canvas>
+      <div class="h-log" id="hLog"></div>
+      <div class="h-prog"><i id="hBar"></i></div>
+      <div class="h-pct"><span id="hPct">0%</span><span>動画はこの端末の中だけで処理しています</span></div>
+    </div>
+  </div>
+</div>
 <div class="busy hidden" id="busy"><div class="box"><div class="spin"></div><div id="busyMsg">処理中…</div><div class="bar"><i id="busyBar"></i></div></div></div>
 <div class="toast" id="toast"></div>
 
@@ -858,12 +941,122 @@
   $('anaRun').onclick = runAnalysis;
   $('anaRedo').onclick = runAnalysis;
 
+  // 分析中のHUD表示
+  const HUD = {
+    t0: 0, raf: 0, ys: [],
+    mode: 'pose',
+    open(mode = 'pose') {
+      this.mode = mode; const cut = mode === 'cut';
+      $('hEng').textContent = cut ? 'FRAME EXTRACTION ENGINE' : 'POSE ANALYSIS ENGINE';
+      $('hMode').textContent = cut ? 'EXTRACTING' : 'ANALYZING';
+      $('hL1').textContent = 'FRAME'; $('hL2').textContent = cut ? 'TIME' : 'DETECT'; $('hL3').textContent = cut ? 'SIZE' : 'JOINTS';
+      $('hSL').textContent = cut ? 'TIMELINE' : 'WRIST TRACE'; $('hSJ').textContent = cut ? '切り出す位置' : '手の軌跡（高さ）';
+      this.t0 = performance.now(); this.ys = []; $('hLog').innerHTML = ''; $('hBar').style.width = '0%'; $('hPct').textContent = '0%';
+      ['hF', 'hD', 'hJ', 'hE'].forEach(id => $(id).textContent = '--'); $('hTag').textContent = 'INITIALIZING';
+      $('hTitle').textContent = '分析エンジンを起動中';
+      const cv = $('hCanvas'); cv.width = 360; cv.height = 480; const g = cv.getContext('2d'); g.fillStyle = '#02060d'; g.fillRect(0, 0, 360, 480);
+      this.spark();
+      $('anaHud').classList.remove('hidden');
+      const tick = () => {
+        const e = (performance.now() - this.t0) / 1000;
+        $('hClock').textContent = `${String(Math.floor(e / 60)).padStart(2, '0')}:${(e % 60).toFixed(1).padStart(4, '0')}`;
+        this.raf = requestAnimationFrame(tick);
+      };
+      tick();
+    },
+    close() { cancelAnimationFrame(this.raf); $('anaHud').classList.add('hidden'); },
+    log(text, state) {
+      const box = $('hLog'), last = box.lastElementChild;
+      if (last && last.dataset.run === '1') { last.querySelector('span').className = 'ok'; last.querySelector('span').textContent = '[DONE]'; last.dataset.run = ''; }
+      if (!text) return;
+      const d = document.createElement('div'); d.dataset.run = state === 'run' ? '1' : '';
+      d.innerHTML = `&gt; ${text}<span class="${state === 'run' ? 'run' : 'ok'}">[${state === 'run' ? 'RUN' : 'OK'}]</span>`;
+      box.appendChild(d); while (box.children.length > 4) box.firstChild.remove();
+    },
+    frame(i, n, view, lm, crop, detected) {
+      const cv = $('hCanvas'); cv.width = view.width; cv.height = view.height;
+      const g = cv.getContext('2d'); g.drawImage(view, 0, 0);
+      g.fillStyle = 'rgba(5,15,35,.35)'; g.fillRect(0, 0, cv.width, cv.height);
+      const s = cv.width / crop.w;
+      if (lm) {
+        // 検出した体の範囲を囲む
+        let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        lm.forEach(q => { const x = (q[0] - crop.x) * s, y = (q[1] - crop.y) * s; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+        const pd = 10; x0 -= pd; y0 -= pd; x1 += pd; y1 += pd; const L = 14;
+        g.strokeStyle = '#ffd60a'; g.lineWidth = 2;
+        [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, dx, dy]) => { g.beginPath(); g.moveTo(x + dx * L, y); g.lineTo(x, y); g.lineTo(x, y + dy * L); g.stroke(); });
+        g.font = 'bold 11px Menlo,monospace'; g.fillStyle = '#ffd60a';
+        const conf = lm.reduce((a, q) => a + (q[3] || 0), 0) / lm.length;
+        g.fillText(`PLAYER ${conf.toFixed(2)}`, x0, Math.max(12, y0 - 6));
+        g.save(); g.shadowColor = '#00e5ff'; g.shadowBlur = 12;
+        drawSkel(g, lm, crop.x, crop.y, s, Math.max(1.6, cv.width / 200)); g.restore();
+        const wy = ((lm[15][1] + lm[16][1]) / 2 - crop.y) / crop.h;
+        this.ys.push(1 - wy);
+      } else this.ys.push(null);
+      this.spark(n);
+      const e = (performance.now() - this.t0) / 1000, per = e / (i + 1), eta = Math.max(0, per * (n - i - 1));
+      $('hF').textContent = `${i + 1}/${n}`;
+      $('hD').textContent = Math.round(detected / (i + 1) * 100) + '%';
+      $('hJ').textContent = lm ? '33' : '0';
+      $('hE').textContent = eta < 1 ? '0s' : Math.ceil(eta) + 's';
+      const pct = Math.round((i + 1) / n * 100);
+      $('hBar').style.width = pct + '%'; $('hPct').textContent = pct + '%';
+      $('hTag').textContent = lm ? `TRACKING  #${String(i + 1).padStart(3, '0')}` : `SEARCHING  #${String(i + 1).padStart(3, '0')}`;
+    },
+    cutFrame(i, n, cv0, t, c) {
+      const cv = $('hCanvas'); cv.width = cv0.width; cv.height = cv0.height;
+      const g = cv.getContext('2d'); g.drawImage(cv0, 0, 0);
+      if (useSkel()) { const lm = poseAt(t); if (lm) { g.save(); g.shadowColor = '#00e5ff'; g.shadowBlur = 10; drawSkel(g, lm, c.x, c.y, cv.width / c.w, Math.max(1.6, cv.width / 200)); g.restore(); } }
+      g.strokeStyle = '#ffd60a'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, cv.width - 3, cv.height - 3);
+      this.ys.push(t);
+      this.spark(n);
+      const e = (performance.now() - this.t0) / 1000, eta = Math.max(0, e / (i + 1) * (n - i - 1));
+      $('hF').textContent = `${i + 1}/${n}`;
+      $('hD').textContent = (t - S.start).toFixed(2) + 's';
+      $('hJ').textContent = `${Math.round(c.w)}×${Math.round(c.h)}`;
+      $('hE').textContent = eta < 1 ? '0s' : Math.ceil(eta) + 's';
+      const pct = Math.round((i + 1) / n * 100);
+      $('hBar').style.width = pct + '%'; $('hPct').textContent = pct + '%';
+      $('hTag').textContent = `CAPTURE  #${String(i + 1).padStart(2, '0')}`;
+    },
+    spark(n) {
+      const cv = $('hSpark'), r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+      cv.width = Math.max(1, r.width * d); cv.height = Math.max(1, r.height * d);
+      const g = cv.getContext('2d'); g.scale(d, d); const w = r.width, h = r.height;
+      g.strokeStyle = 'rgba(127,209,255,.12)'; g.lineWidth = 1;
+      for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(0, h * k / 4); g.lineTo(w, h * k / 4); g.stroke(); }
+      if (this.mode === 'cut') {
+        if (!n) return;
+        g.strokeStyle = 'rgba(127,209,255,.35)'; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+        for (let i = 0; i < n; i++) {
+          const x = 6 + (w - 12) * i / (n - 1), done = i < this.ys.length;
+          g.fillStyle = done ? '#7fd1ff' : 'rgba(127,209,255,.25)';
+          g.fillRect(x - 1.5, h / 2 - (done ? 14 : 8), 3, done ? 28 : 16);
+        }
+        if (this.ys.length) { const x = 6 + (w - 12) * (this.ys.length - 1) / (n - 1); g.fillStyle = '#ffd60a'; g.beginPath(); g.arc(x, h / 2, 5, 0, Math.PI * 2); g.fill(); }
+        return;
+      }
+      if (!n || this.ys.length < 2) return;
+      g.strokeStyle = '#7fd1ff'; g.lineWidth = 1.8; g.shadowColor = '#7fd1ff'; g.shadowBlur = 6; g.beginPath();
+      let started = false;
+      this.ys.forEach((v, i) => { if (v == null) return; const x = w * i / (n - 1), y = h - 6 - (h - 12) * v; if (!started) { g.moveTo(x, y); started = true; } else g.lineTo(x, y); });
+      g.stroke();
+      const lv = this.ys[this.ys.length - 1];
+      if (lv != null) { g.shadowBlur = 0; g.fillStyle = '#ffd60a'; g.beginPath(); g.arc(w * (this.ys.length - 1) / (n - 1), h - 6 - (h - 12) * lv, 3, 0, Math.PI * 2); g.fill(); }
+    }
+  };
+
   async function runAnalysis() {
     stopAnaPlay();
     let pose;
-    busy('分析の準備中…（初回は部品の読み込みに少し時間がかかります）');
-    try { pose = await loadPose(); } catch (e) { busy(false); alert(e.message || e); return; }
+    HUD.open();
+    HUD.log('LOAD POSE MODEL', 'run');
+    try { pose = await loadPose(); } catch (e) { HUD.close(); alert(e.message || e); return; }
     pose.reset();
+    HUD.log();
+    HUD.log('TRACK 33 JOINTS / FRAME', 'run');
+    $('hTitle').textContent = '骨格を分析中';
+    let detected = 0;
     const c = cropRect(), dur = S.end - S.start;
     const n = Math.min(120, Math.max(10, Math.round(dur * 30) + 1));
     const k = Math.min(1, 720 / c.h), kv = Math.min(1, 520 / c.h);
@@ -873,7 +1066,6 @@
     const samples = [];
     try {
       for (let i = 0; i < n; i++) {
-        busy(`骨格を分析中… ${i + 1} / ${n}`, i / n);
         const t = S.start + dur * i / (n - 1);
         await seekTo(t);
         wg.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, work.width, work.height);
@@ -883,9 +1075,18 @@
         view.getContext('2d').drawImage(work, 0, 0, view.width, view.height);
         const lm = r && r.poseLandmarks ? r.poseLandmarks.map(q => [c.x + q.x * c.w, c.y + q.y * c.h, q.z * c.w, q.visibility]) : null;
         samples.push({ t, lm, view });
+        if (lm) detected++;
+        HUD.frame(i, n, view, lm, c, detected);
       }
-    } catch (e) { busy(false); alert('分析中にエラーが起きました：' + (e.message || e)); return; }
-    busy(false);
+    } catch (e) { HUD.close(); alert('分析中にエラーが起きました：' + (e.message || e)); return; }
+    HUD.log('COMPUTE ANGLES / SPEED / ROTATION', 'run');
+    $('hTitle').textContent = '数値を計算中';
+    await new Promise(r => setTimeout(r, 450));
+    HUD.log('BUILD CHARTS', 'run');
+    await new Promise(r => setTimeout(r, 450));
+    HUD.log(); $('hTitle').textContent = '分析完了';
+    await new Promise(r => setTimeout(r, 500));
+    HUD.close();
     if (samples.filter(x => x.lm).length < samples.length * 0.5) {
       alert('体をうまく読み取れませんでした。\n全身が映っているか、切り抜きの枠が選手を囲めているか確認してください。');
       return;
@@ -976,7 +1177,7 @@
       { k: '肩の回転（インパクト時）', v: shR[imp].toFixed(0) + '°', s: '構えからの回転（推定）' },
       { k: '腰と肩の回転差（最大）', v: Math.max(0, ...upTo(sep)).toFixed(0) + '°', s: '腰が肩より先に回った量（推定・参考値）' }
     ];
-    return { samples, T, imp, charts, metrics, crop: { ...c } };
+    return { samples, T, imp, charts, metrics, crop: { ...c }, F, B, body, dir, ser: { kneeF, kneeB, elbF, elbB, headFwd, headDown, speed, stride, hipR, shR } };
   }
 
   // 範囲内の任意の時刻の骨格（前後の分析結果から補間）
@@ -990,12 +1191,17 @@
   }
   // 動画上の座標 → (X - tx) * s の位置に骨格を描く
   function drawSkel(g, lm, tx, ty, s, lw) {
+    // 体の動きが見えるように、細めの半透明の線にする
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = lw * 1.9;
     const seg = () => BONES.forEach(([a, b]) => { g.beginPath(); g.moveTo((lm[a][0] - tx) * s, (lm[a][1] - ty) * s); g.lineTo((lm[b][0] - tx) * s, (lm[b][1] - ty) * s); g.stroke(); });
-    seg(); g.strokeStyle = '#00e5ff'; g.lineWidth = lw; seg();
-    g.fillStyle = '#ffd60a';
-    JOINTS.forEach(i => { g.beginPath(); g.arc((lm[i][0] - tx) * s, (lm[i][1] - ty) * s, lw * 1.15, 0, Math.PI * 2); g.fill(); });
+    g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = lw * 1.8; seg();
+    g.strokeStyle = 'rgba(0,229,255,.78)'; g.lineWidth = lw; seg();
+    JOINTS.forEach(i => {
+      const x = (lm[i][0] - tx) * s, y = (lm[i][1] - ty) * s;
+      g.beginPath(); g.arc(x, y, lw * 1.05, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,214,10,.9)'; g.fill();
+      g.lineWidth = Math.max(1, lw * .35); g.strokeStyle = 'rgba(0,0,0,.35)'; g.stroke();
+    });
     g.restore();
   }
 
@@ -1030,7 +1236,7 @@
     const sm = A.samples[anaIdx], cv = $('anaCanvas');
     cv.width = sm.view.width; cv.height = sm.view.height;
     const g = cv.getContext('2d'); g.drawImage(sm.view, 0, 0);
-    drawSkel(g, sm.lm, A.crop.x, A.crop.y, cv.width / A.crop.w, Math.max(3, cv.width / 110));
+    drawViewerOverlay(g, cv, A, anaIdx);
     const isImp = anaIdx === A.imp;
     $('anaTime').textContent = fmt(A.T[anaIdx]) + (isImp ? '　インパクト（推定）' : '');
     $('anaTime').classList.toggle('imp', isImp);
@@ -1040,6 +1246,62 @@
       const g2 = c2.getContext('2d'); g2.scale(d, d);
       drawChart(g2, 0, 0, r.width, r.height, A.charts[ci], A.T, A.imp, anaIdx, 1);
     });
+  }
+  const VT = { skel: true, num: true, head: true };
+  [['vtSkel', 'skel'], ['vtNum', 'num'], ['vtHead', 'head']].forEach(([id, k]) => {
+    $(id).onclick = () => { VT[k] = !VT[k]; $(id).classList.toggle('on', VT[k]); $(id).setAttribute('aria-pressed', VT[k]); setAnaIdx(anaIdx); };
+  });
+  function drawViewerOverlay(g, cv, A, i) {
+    const s = cv.width / A.crop.w, X = q => (q[0] - A.crop.x) * s, Y = q => (q[1] - A.crop.y) * s;
+    const lm = A.samples[i].lm, u = cv.width / 360;           // 画面の大きさに合わせた単位
+    const sr = A.ser, F = A.F, B = A.B;
+    if (VT.head) {
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.strokeStyle = 'rgba(190,120,255,.85)'; g.lineWidth = Math.max(1.5, 2 * u); g.setLineDash([4 * u, 3 * u]);
+      g.beginPath(); A.samples.slice(0, i + 1).forEach((q, k) => k ? g.lineTo(X(q.lm[0]), Y(q.lm[0])) : g.moveTo(X(q.lm[0]), Y(q.lm[0]))); g.stroke();
+      g.setLineDash([]);
+      const h0 = A.samples[0].lm[0];
+      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(X(h0), Y(h0) - 30 * u); g.lineTo(X(h0), cv.height); g.stroke();
+      g.fillStyle = 'rgba(190,120,255,.95)'; g.beginPath(); g.arc(X(lm[0]), Y(lm[0]), 3.5 * u, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    if (VT.skel) drawSkel(g, lm, A.crop.x, A.crop.y, s, Math.max(1.4, 1.8 * u));
+    if (VT.num) {
+      const tag = (q, text, dx, dy, color) => {
+        g.font = `bold ${Math.round(11 * u)}px "Hiragino Sans","Noto Sans JP",sans-serif`;
+        const tw = g.measureText(text).width, x = X(q) + dx * u, y = Y(q) + dy * u, ph = 18 * u;
+        const bx = dx < 0 ? x - tw - 10 * u : x;
+        g.fillStyle = 'rgba(10,20,38,.78)'; roundRect(g, bx, y - ph / 2, tw + 10 * u, ph, 5 * u); g.fill();
+        g.fillStyle = color; g.fillRect(bx, y - ph / 2, 3 * u, ph);
+        g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, bx + 6 * u, y + .5 * u);
+      };
+      const side = A.dir;                                    // 投手側へ前ひざ側のラベルを出す
+      tag(lm[F.knee], `前ひざ ${Math.round(sr.kneeF[i])}°`, 10 * side, 0, '#4da3ff');
+      tag(lm[B.knee], `後ろひざ ${Math.round(sr.kneeB[i])}°`, -10 * side, 0, '#f08c00');
+      tag(lm[F.el], `前ひじ ${Math.round(sr.elbF[i])}°`, 10 * side, -6, '#4da3ff');
+      // 右上のパネル
+      const rows = [
+        ['時間', fmt(A.T[i]), '#fff'],
+        ['頭の移動', `${sr.headFwd[i] >= 0 ? '+' : ''}${sr.headFwd[i].toFixed(1)}%`, '#c9a0ff'],
+        ['手の速さ', `${sr.speed[i].toFixed(1)}`, '#5eead4'],
+        ['踏み出し幅', `${Math.round(sr.stride[i])}%`, '#a3d977'],
+        ['腰 / 肩', `${Math.round(sr.hipR[i])}° / ${Math.round(sr.shR[i])}°`, '#ff8a8a']
+      ];
+      const pw = 128 * u, rh = 19 * u, px = cv.width - pw - 8 * u, py = 8 * u, phh = rows.length * rh + 10 * u;
+      g.fillStyle = 'rgba(10,20,38,.72)'; roundRect(g, px, py, pw, phh, 8 * u); g.fill();
+      g.textBaseline = 'middle';
+      rows.forEach(([k, v, col], r) => {
+        const y = py + 5 * u + rh * r + rh / 2;
+        g.font = `${Math.round(10 * u)}px "Hiragino Sans","Noto Sans JP",sans-serif`; g.fillStyle = 'rgba(200,220,255,.75)'; g.textAlign = 'left'; g.fillText(k, px + 8 * u, y);
+        g.font = `bold ${Math.round(12 * u)}px "SF Mono",Menlo,monospace`; g.fillStyle = col; g.textAlign = 'right'; g.fillText(v, px + pw - 8 * u, y);
+      });
+      g.textAlign = 'left';
+      // 手の速さバー（下）
+      const mx = Math.max(...sr.speed) || 1, bw = cv.width - 16 * u, by = cv.height - 14 * u;
+      g.fillStyle = 'rgba(10,20,38,.6)'; g.fillRect(8 * u, by, bw, 6 * u);
+      g.fillStyle = i === A.imp ? '#ff4d5e' : '#5eead4'; g.fillRect(8 * u, by, bw * sr.speed[i] / mx, 6 * u);
+    }
   }
   $('anaSeek').addEventListener('input', () => { stopAnaPlay(); setAnaIdx(+$('anaSeek').value); });
   $('anaPrev').onclick = () => { stopAnaPlay(); setAnaIdx(anaIdx - 1); };
@@ -1176,16 +1438,27 @@
   }
 
   async function generate() {
-    const n = S.count;
+    const n = S.count, c = cropRect();
     S.frames = [];
+    HUD.open('cut');
+    $('hTitle').textContent = '写真を切り出し中';
+    HUD.log(`SEEK RANGE ${S.start.toFixed(2)}s → ${S.end.toFixed(2)}s`, 'ok');
+    HUD.log(`EXTRACT ${n} FRAMES`, 'run');
     for (let i = 0; i < n; i++) {
-      busy(`写真を切り出し中… ${i + 1} / ${n}`, i / n);
       const t = S.start + (S.end - S.start) * i / (n - 1);
-      S.frames.push({ t, canvas: await capture(t), memo: '' });
+      const cv = await capture(t);
+      S.frames.push({ t, canvas: cv, memo: '' });
+      HUD.cutFrame(i, n, cv, t, c);
+      await new Promise(r => setTimeout(r, 40));   // 1コマずつ見えるように少し間をあける
     }
-    busy(false);
+    HUD.log('BUILD A4 SEQUENCE SHEET', 'run');
+    $('hTitle').textContent = 'シートを作成中';
+    await new Promise(r => setTimeout(r, 60));
     S.dirty = false; S.saved = null;
-    renderFrames(); buildSheetNow(); updateActions();
+    renderFrames(); buildSheetNow();
+    HUD.log(); $('hTitle').textContent = '完成';
+    await new Promise(r => setTimeout(r, 400));
+    HUD.close(); updateActions();
   }
 
   function renderFrames() {
@@ -1214,7 +1487,7 @@
   function paintThumb(cv, f) {
     cv.width = f.canvas.width; cv.height = f.canvas.height;
     const g = cv.getContext('2d'); g.drawImage(f.canvas, 0, 0);
-    if (useSkel()) { const lm = poseAt(f.t), c = cropRect(); if (lm) drawSkel(g, lm, c.x, c.y, cv.width / c.w, Math.max(2.5, cv.width / 90)); }
+    if (useSkel()) { const lm = poseAt(f.t), c = cropRect(); if (lm) drawSkel(g, lm, c.x, c.y, cv.width / c.w, Math.max(1.4, cv.width / 170)); }
   }
   function refreshTimes() {
     const t0 = S.frames[0].t;
@@ -1270,7 +1543,7 @@
       g.drawImage(f.canvas, x, y, w, h);
       if (useSkel()) {
         const lm = poseAt(f.t), c = cropRect();
-        if (lm) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); drawSkel(g, lm, c.x, c.y, w / c.w, Math.max(4, w / 85)); g.restore(); }
+        if (lm) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); drawSkel(g, lm, c.x, c.y, w / c.w, Math.max(2.5, w / 150)); g.restore(); }
       }
       if (S.ana && i === impFrame) {
         g.font = font(30, true); const lbl = 'インパクト（推定）', tw = g.measureText(lbl).width;
