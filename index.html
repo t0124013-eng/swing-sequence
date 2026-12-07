@@ -235,6 +235,25 @@
   .mode.on .lv { color:var(--red); }
   .mode.soon { opacity:.6; }
 
+  /* ---------- 撮影ガイドのイラスト ---------- */
+  .illus { display:grid; gap:10px; margin:0 0 12px; }
+  @media (min-width: 700px) { .illus { grid-template-columns:1fr 1fr; } }
+  .illus figure, .gm figure { margin:0; }
+  .illus svg, .gm svg { width:100%; height:auto; display:block; }
+  .illus figcaption, .gm figcaption { font-size:11px; color:var(--muted); text-align:center; margin-top:4px; }
+  .gm { position:fixed; inset:0; z-index:80; background:rgba(14,22,40,.55); display:flex; align-items:flex-end; justify-content:center; padding:0; }
+  @media (min-width: 700px) { .gm { align-items:center; padding:20px; } }
+  .gm-box { background:#fff; width:100%; max-width:820px; max-height:92vh; overflow:auto; border-radius:18px 18px 0 0; padding:16px 16px calc(20px + env(safe-area-inset-bottom)); animation:fade .2s ease; }
+  @media (min-width: 700px) { .gm-box { border-radius:18px; } }
+  .gm-h { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .gm-h h2 { margin:0; }
+  .gm-x { border:none; background:#eef1f5; width:40px; height:40px; border-radius:50%; font-size:16px; cursor:pointer; }
+  .gm-grid { display:grid; gap:12px; }
+  @media (min-width: 700px) { .gm-grid { grid-template-columns:1fr 1fr; align-items:start; } }
+  .gm .badge-soon { display:inline-block; background:#9aa3af; color:#fff; font-size:11px; font-weight:800; border-radius:6px; padding:2px 8px; margin-bottom:8px; }
+  .gm ol { margin:0; padding-left:20px; font-size:13px; line-height:1.8; color:#374151; }
+  .link-btn { border:none; background:none; color:var(--navy2); font:inherit; font-size:13px; font-weight:700; text-decoration:underline; cursor:pointer; padding:4px 0; }
+
   /* ---------- 軌跡 ---------- */
   .tchips { display:flex; flex-wrap:wrap; gap:6px; }
   .tchip { border:1px solid var(--line); background:#fff; border-radius:30px; padding:7px 12px; font:inherit; font-size:12px; font-weight:700; color:#4b5563; display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-height:36px; }
@@ -443,6 +462,61 @@
         <div class="card">
           <h2>撮影の前に確認しよう</h2>
           <p class="lead">ここを守るだけで、連続写真がぐっと見やすくなります。</p>
+          <div class="illus">
+            <figure><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+  <rect x="0" y="0" width="360" height="300" rx="14" fill="#eef4ec"/>
+  <path d="M180 18 l-7 12 h14z" fill="#6b7280"/><text x="180" y="44" text-anchor="middle" font-size="11" fill="#6b7280" font-weight="700">投手</text>
+  <!-- 打席 -->
+  <rect x="112" y="150" width="42" height="66" rx="3" fill="none" stroke="#c4cbb9" stroke-width="2"/>
+  <rect x="206" y="150" width="42" height="66" rx="3" fill="none" stroke="#c4cbb9" stroke-width="2"/>
+  <path d="M168 176 h24 v14 l-12 10 l-12 -10 z" fill="#fff" stroke="#c4cbb9" stroke-width="1.5"/>
+  <text x="133" y="232" text-anchor="middle" font-size="9" fill="#9aa39a">右打席</text>
+  <text x="227" y="232" text-anchor="middle" font-size="9" fill="#9aa39a">左打席</text>
+  <text x="28" y="152" font-size="9" fill="#9aa39a">3塁側</text><text x="300" y="152" font-size="9" fill="#9aa39a">1塁側</text>
+  <!-- 右打者（真上から） -->
+  <g transform="translate(133 183)">
+    <ellipse cx="0" cy="0" rx="9" ry="17" fill="#1d3557"/>
+    <circle cx="2" cy="0" r="7" fill="#f4c99b" stroke="#1d3557" stroke-width="2"/>
+    <path d="M4 10 L-14 34" stroke="#b08850" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10 0 l7 0" stroke="#1d3557" stroke-width="2"/>
+  </g>
+  <text x="133" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#1d3557">右打者</text>
+  
+  <path d="M150 183 L298 183" stroke="#e63946" stroke-width="2" stroke-dasharray="5 4"/>
+  <g transform="translate(312 183) rotate(180)">
+      <rect x="-9" y="-13" width="14" height="26" rx="3" fill="#e63946"/>
+      <rect x="5" y="-5" width="6" height="10" rx="1.5" fill="#e63946"/>
+      <circle cx="-2" cy="0" r="3.2" fill="#fff"/>
+    </g>
+  <text x="300" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#e63946">ここから撮る</text>
+  <text x="300" y="220" text-anchor="middle" font-size="9.5" fill="#444">体の正面側の真横</text>
+  <text x="225" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#e63946">約3〜5m</text>
+  <text x="180" y="262" text-anchor="middle" font-size="10" fill="#555">左打者なら左右反対（3塁側から撮る）</text>
+  <text x="180" y="280" text-anchor="middle" font-size="10" fill="#555">ボールが飛ぶ方向なのでネット越しに</text>
+
+</svg><figcaption>真上から見た立ち位置（右打者の場合）</figcaption></figure>
+            <figure><svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+  <rect x="0" y="0" width="360" height="170" rx="14" fill="#f4f6f9"/>
+  <line x1="20" y1="148" x2="340" y2="148" stroke="#c9ced6" stroke-width="2"/>
+  <!-- 三脚とスマホ（横向き） -->
+  <path d="M70 148 L82 100 L94 148 M82 100 L82 148" stroke="#6b7280" stroke-width="2.5" fill="none"/>
+  <rect x="68" y="84" width="28" height="16" rx="3" fill="#14213d"/>
+  <circle cx="92" cy="92" r="3" fill="#fff"/>
+  <text x="82" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#14213d">横向き・水平</text>
+  <text x="44" y="120" text-anchor="middle" font-size="9.5" fill="#555">腰の高さ</text>
+  <path d="M44 125 L44 145" stroke="#9aa3af" stroke-width="1" marker-end="url(#ar)"/>
+  <!-- 撮影範囲 -->
+  <path d="M96 92 L250 24 M96 92 L250 156" stroke="#e63946" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="200" y="22" width="120" height="132" rx="6" fill="none" stroke="#e63946" stroke-width="2"/>
+  <!-- 打者（横から） -->
+  <circle cx="262" cy="52" r="9" fill="#1d3557"/>
+  <path d="M262 61 L262 100 M262 70 L246 82 M262 100 L250 146 M262 100 L276 146" stroke="#1d3557" stroke-width="5" stroke-linecap="round"/>
+  <path d="M248 80 L230 36" stroke="#b08850" stroke-width="4" stroke-linecap="round"/>
+  <text x="260" y="17" text-anchor="middle" font-size="10" font-weight="700" fill="#e63946">頭の上〜バットの先〜足元まで入れる</text>
+  <text x="332" y="88" font-size="9" fill="#e63946" transform="rotate(90 332 88)">少し余白</text>
+  <defs><marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0 0 L6 0 L3 6z" fill="#9aa3af"/></marker></defs>
+</svg><figcaption>横から見たカメラの高さと映す範囲</figcaption></figure>
+          </div>
           <ol class="guide">
             <li><i>🛡️</i><div><b>安全な距離をとる</b><span>バットが届かない所（3m以上）から撮影。周りの人にも声をかけましょう。</span></div></li>
             <li><i>📐</i><div><b>体の正面が見える「真横」から</b><span>体の開き・軸の傾きが分かりやすい角度です。毎回同じ位置から撮ると比べやすくなります。</span></div></li>
@@ -657,6 +731,7 @@
     <section id="cmpSetup">
       <div class="cmp-head">
         <h2>2つのスイングを比べる</h2>
+        <button class="link-btn" id="cmpHow">📷 撮り方を見る</button>
         <p class="lead">別々の動画でも、1本の動画に入った2つのスイングでも比べられます。それぞれ構えから振り終わりまでの範囲を選んでください。2つは「手が一番速くなった瞬間」で自動的にそろえます。</p>
       </div>
       <div class="cmp-grid">
@@ -853,6 +928,12 @@
     </div>
   </div>
 </div>
+<div id="guideModal" class="gm hidden" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+  <div class="gm-box">
+    <div class="gm-h"><h2 id="gmTitle">撮影のしかた</h2><button class="gm-x" id="gmClose" aria-label="閉じる">✕</button></div>
+    <div id="gmBody"></div>
+  </div>
+</div>
 <div class="busy hidden" id="busy"><div class="box"><div class="spin"></div><div id="busyMsg">処理中…</div><div class="bar"><i id="busyBar"></i></div></div></div>
 <div class="toast" id="toast"></div>
 
@@ -965,6 +1046,115 @@
     if (S.step === 1 && !video.duration) { next.textContent = '動画を選ぶ'; next.disabled = false; }
     else { next.textContent = labels[S.step] || '次へ'; next.disabled = !canGo(S.step + 1); }
   }
+  // 撮影のしかた（イラスト）
+  const GUIDE_SVG = { single: `<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+  <rect x="0" y="0" width="360" height="300" rx="14" fill="#eef4ec"/>
+  <path d="M180 18 l-7 12 h14z" fill="#6b7280"/><text x="180" y="44" text-anchor="middle" font-size="11" fill="#6b7280" font-weight="700">投手</text>
+  <!-- 打席 -->
+  <rect x="112" y="150" width="42" height="66" rx="3" fill="none" stroke="#c4cbb9" stroke-width="2"/>
+  <rect x="206" y="150" width="42" height="66" rx="3" fill="none" stroke="#c4cbb9" stroke-width="2"/>
+  <path d="M168 176 h24 v14 l-12 10 l-12 -10 z" fill="#fff" stroke="#c4cbb9" stroke-width="1.5"/>
+  <text x="133" y="232" text-anchor="middle" font-size="9" fill="#9aa39a">右打席</text>
+  <text x="227" y="232" text-anchor="middle" font-size="9" fill="#9aa39a">左打席</text>
+  <text x="28" y="152" font-size="9" fill="#9aa39a">3塁側</text><text x="300" y="152" font-size="9" fill="#9aa39a">1塁側</text>
+  <!-- 右打者（真上から） -->
+  <g transform="translate(133 183)">
+    <ellipse cx="0" cy="0" rx="9" ry="17" fill="#1d3557"/>
+    <circle cx="2" cy="0" r="7" fill="#f4c99b" stroke="#1d3557" stroke-width="2"/>
+    <path d="M4 10 L-14 34" stroke="#b08850" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10 0 l7 0" stroke="#1d3557" stroke-width="2"/>
+  </g>
+  <text x="133" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#1d3557">右打者</text>
+  
+  <path d="M150 183 L298 183" stroke="#e63946" stroke-width="2" stroke-dasharray="5 4"/>
+  <g transform="translate(312 183) rotate(180)">
+      <rect x="-9" y="-13" width="14" height="26" rx="3" fill="#e63946"/>
+      <rect x="5" y="-5" width="6" height="10" rx="1.5" fill="#e63946"/>
+      <circle cx="-2" cy="0" r="3.2" fill="#fff"/>
+    </g>
+  <text x="300" y="206" text-anchor="middle" font-size="11" font-weight="800" fill="#e63946">ここから撮る</text>
+  <text x="300" y="220" text-anchor="middle" font-size="9.5" fill="#444">体の正面側の真横</text>
+  <text x="225" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#e63946">約3〜5m</text>
+  <text x="180" y="262" text-anchor="middle" font-size="10" fill="#555">左打者なら左右反対（3塁側から撮る）</text>
+  <text x="180" y="280" text-anchor="middle" font-size="10" fill="#555">ボールが飛ぶ方向なのでネット越しに</text>
+
+</svg>`, dual: `<svg viewBox="0 0 360 408" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+  <rect x="0" y="0" width="360" height="408" rx="14" fill="#eef4ec"/>
+  <path d="M180 18 l-7 12 h14z" fill="#6b7280"/><text x="180" y="44" text-anchor="middle" font-size="11" fill="#6b7280" font-weight="700">投手</text>
+  <!-- 打席 -->
+  <rect x="112" y="150" width="42" height="66" rx="3" fill="none" stroke="#c4cbb9" stroke-width="2"/>
+  <rect x="206" y="150" width="42" height="66" rx="3" fill="none" stroke="#c4cbb9" stroke-width="2"/>
+  <path d="M168 176 h24 v14 l-12 10 l-12 -10 z" fill="#fff" stroke="#c4cbb9" stroke-width="1.5"/>
+  <text x="133" y="232" text-anchor="middle" font-size="9" fill="#9aa39a">右打席</text>
+  <text x="227" y="232" text-anchor="middle" font-size="9" fill="#9aa39a">左打席</text>
+  <text x="28" y="152" font-size="9" fill="#9aa39a">3塁側</text><text x="300" y="152" font-size="9" fill="#9aa39a">1塁側</text>
+  <!-- 右打者（真上から） -->
+  <g transform="translate(133 183)">
+    <ellipse cx="0" cy="0" rx="9" ry="17" fill="#1d3557"/>
+    <circle cx="2" cy="0" r="7" fill="#f4c99b" stroke="#1d3557" stroke-width="2"/>
+    <path d="M4 10 L-14 34" stroke="#b08850" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10 0 l7 0" stroke="#1d3557" stroke-width="2"/>
+  </g>
+  <text x="133" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#1d3557">右打者</text>
+  
+  <path d="M150 183 L284 64" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M150 183 L280 296" stroke="#f08c00" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M196 142 A60 60 0 0 1 196 224" fill="none" stroke="#14213d" stroke-width="1.5"/>
+  <text x="222" y="187" font-size="11" font-weight="800" fill="#14213d">90°</text>
+  <g transform="translate(296 54) rotate(140)">
+      <rect x="-9" y="-13" width="14" height="26" rx="3" fill="#1d6fd8"/>
+      <rect x="5" y="-5" width="6" height="10" rx="1.5" fill="#1d6fd8"/>
+      <circle cx="-2" cy="0" r="3.2" fill="#fff"/>
+    </g>
+  <text x="296" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1d6fd8">カメラA</text>
+  <text x="296" y="43" text-anchor="middle" font-size="9" fill="#444">1塁線側 45°</text>
+  <g transform="translate(292 306) rotate(220)">
+      <rect x="-9" y="-13" width="14" height="26" rx="3" fill="#f08c00"/>
+      <rect x="5" y="-5" width="6" height="10" rx="1.5" fill="#f08c00"/>
+      <circle cx="-2" cy="0" r="3.2" fill="#fff"/>
+    </g>
+  <text x="340" y="336" text-anchor="end" font-size="11" font-weight="800" fill="#f08c00">カメラB　1塁ベンチ側 45°</text>
+  <text x="20" y="362" font-size="10" fill="#555">・2台とも打者から3〜5m、同じくらいの距離に</text>
+  <text x="20" y="378" font-size="10" fill="#555">・2台の間はおよそ90°（正確でなくてOK）</text>
+  <text x="20" y="394" font-size="10" fill="#555">・打球が来る側なので必ずネット越しに</text>
+
+</svg>`, side: `<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+  <rect x="0" y="0" width="360" height="170" rx="14" fill="#f4f6f9"/>
+  <line x1="20" y1="148" x2="340" y2="148" stroke="#c9ced6" stroke-width="2"/>
+  <!-- 三脚とスマホ（横向き） -->
+  <path d="M70 148 L82 100 L94 148 M82 100 L82 148" stroke="#6b7280" stroke-width="2.5" fill="none"/>
+  <rect x="68" y="84" width="28" height="16" rx="3" fill="#14213d"/>
+  <circle cx="92" cy="92" r="3" fill="#fff"/>
+  <text x="82" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#14213d">横向き・水平</text>
+  <text x="44" y="120" text-anchor="middle" font-size="9.5" fill="#555">腰の高さ</text>
+  <path d="M44 125 L44 145" stroke="#9aa3af" stroke-width="1" marker-end="url(#ar)"/>
+  <!-- 撮影範囲 -->
+  <path d="M96 92 L250 24 M96 92 L250 156" stroke="#e63946" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="200" y="22" width="120" height="132" rx="6" fill="none" stroke="#e63946" stroke-width="2"/>
+  <!-- 打者（横から） -->
+  <circle cx="262" cy="52" r="9" fill="#1d3557"/>
+  <path d="M262 61 L262 100 M262 70 L246 82 M262 100 L250 146 M262 100 L276 146" stroke="#1d3557" stroke-width="5" stroke-linecap="round"/>
+  <path d="M248 80 L230 36" stroke="#b08850" stroke-width="4" stroke-linecap="round"/>
+  <text x="260" y="17" text-anchor="middle" font-size="10" font-weight="700" fill="#e63946">頭の上〜バットの先〜足元まで入れる</text>
+  <text x="332" y="88" font-size="9" fill="#e63946" transform="rotate(90 332 88)">少し余白</text>
+  <defs><marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0 0 L6 0 L3 6z" fill="#9aa3af"/></marker></defs>
+</svg>` };
+  function openGuide(kind) {
+    const dual = kind === 'dual';
+    $('gmTitle').textContent = dual ? 'LEVEL 4　2台同時撮影' : '撮影のしかた';
+    $('gmBody').innerHTML = (dual ? '<span class="badge-soon">準備中</span><p class="lead">2台のスマホで同じスイングを同時に撮り、2方向の映像を合わせて腰・肩の回旋を計測する機能を準備しています。撮り方だけ先に確認できます。</p>' :
+      '<p class="lead">比べる2つのスイングは、同じ位置・同じ向きから撮ると違いがよく分かります。</p>') +
+      `<div class="gm-grid"><figure>${dual ? GUIDE_SVG.dual : GUIDE_SVG.single}<figcaption>真上から見た立ち位置（右打者の場合。左打者は左右反対）</figcaption></figure>
+       <div><figure>${GUIDE_SVG.side}<figcaption>横から見たカメラの高さと映す範囲</figcaption></figure>
+       <p class="label" style="margin-top:12px">${dual ? '2台で撮るときのポイント' : '撮るときのポイント'}</p><ol>` +
+      (dual ? '<li>2台とも三脚などで固定し、<b>水平</b>に、<b>横向き</b>で撮る</li><li>2台とも<b>同じ撮影モード</b>にする（両方とも通常、または両方ともスロー）</li><li>2台とも録画を始めてから素振り・打撃をする（素振り・空振りでもOK）</li><li>最初に手を1回たたくと、同期の目印になります（なくても大丈夫）</li><li>打球が来る側なので、必ずネット越しに撮る</li>'
+            : '<li>三脚などで固定し、<b>水平</b>に、<b>横向き</b>で撮る</li><li>頭の上・バットの先・足元まで入れる</li><li>毎回<b>同じ位置</b>から撮る</li><li>できればスロー撮影（120fps以上）で</li><li>ボールが飛ぶ方向なのでネット越しに</li>') + '</ol></div></div>';
+    $('guideModal').classList.remove('hidden');
+  }
+  $('gmClose').onclick = () => $('guideModal').classList.add('hidden');
+  $('guideModal').addEventListener('click', e => { if (e.target === $('guideModal')) $('guideModal').classList.add('hidden'); });
+  $('cmpHow').onclick = () => openGuide('single');
+
   // モード（分析のレベル）
   S.mode = (() => { try { return localStorage.getItem('swingMode') || 'pose'; } catch (_) { return 'pose'; } })();
   function applyMode() {
@@ -975,7 +1165,7 @@
   }
   document.querySelectorAll('#modes .mode').forEach(b => b.onclick = () => {
     const m = b.dataset.mode;
-    if (m === 'dual') { toast('2台同時撮影は準備中です'); return; }
+    if (m === 'dual') { openGuide('dual'); return; }
     if (m === 'cmp') { showTab('cmp'); return; }
     S.mode = m; try { localStorage.setItem('swingMode', m); } catch (_) {}
     applyMode(); toast(m === 'simple' ? 'LEVEL 1：連続写真モード' : 'LEVEL 2：骨格分析モード');
