@@ -166,6 +166,7 @@
   .actionbar.single .actionbar-in { grid-template-columns:minmax(0, 420px); justify-content:center; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; z-index:16; background:#fff; border-top:1px solid var(--line); padding-bottom:var(--safe-b); }
   .tabbar-in { max-width:560px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; height:var(--tab-h); }
+  .tabbar-in.three { grid-template-columns:1fr 1fr 1fr; }
   .tab { border:none; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:700; color:#9aa3af; }
   .tab svg { width:24px; height:24px; }
   .tab.on { color:var(--red); }
@@ -220,6 +221,63 @@
   .chart .lg { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#4b5563; }
   .chart .lg i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:4px; vertical-align:middle; }
   .note { font-size:12px; color:var(--muted); margin:10px 0 0; line-height:1.6; }
+
+  /* ---------- モード選択 ---------- */
+  .modes-card { margin-bottom:14px; }
+  .modes { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:10px; }
+  @media (min-width: 900px) { .modes { grid-template-columns:repeat(4, minmax(0,1fr)); } }
+  .mode { text-align:left; border:2px solid var(--line); background:#fff; border-radius:14px; padding:12px; font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:3px; min-height:110px; transition:.15s; }
+  .mode .lv { font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--muted); }
+  .mode b { font-size:16px; color:var(--navy); }
+  .mode .md { font-size:11.5px; color:var(--muted); line-height:1.5; }
+  .mode .md em { display:inline-block; font-style:normal; font-weight:800; color:#fff; background:#9aa3af; border-radius:6px; padding:1px 6px; margin-left:4px; font-size:10px; }
+  .mode.on { border-color:var(--navy2); background:#f2f6fc; box-shadow:0 0 0 3px rgba(29,53,87,.12); }
+  .mode.on .lv { color:var(--red); }
+  .mode.soon { opacity:.6; }
+
+  /* ---------- 軌跡 ---------- */
+  .tchips { display:flex; flex-wrap:wrap; gap:6px; }
+  .tchip { border:1px solid var(--line); background:#fff; border-radius:30px; padding:7px 12px; font:inherit; font-size:12px; font-weight:700; color:#4b5563; display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-height:36px; }
+  .tchip i { width:10px; height:10px; border-radius:50%; }
+  .tchip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .bat-box { margin-top:8px; }
+  .bat-btns { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:6px; }
+  .bat-btns .btn { min-height:38px; font-size:12px; padding:6px 10px; }
+  .bat-note { font-size:12px; line-height:1.6; color:#9f1d2a; background:#fff1f2; border-radius:10px; padding:8px 10px; margin:8px 0 0; white-space:pre-line; }
+  #anaCanvas, #cmpCvA, #cmpCvB { touch-action:manipulation; }
+
+  /* ---------- 比べる ---------- */
+  .cmp-head { margin:0 0 12px; }
+  .cmp-head h2 { margin-bottom:6px; }
+  .cmp-grid { display:grid; gap:14px; }
+  @media (min-width: 900px) { .cmp-grid { grid-template-columns:1fr 1fr; align-items:start; } }
+  .slot-h { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .slot-name { flex:1; font:inherit; font-size:16px; font-weight:700; padding:9px 12px; border:1px solid var(--line); border-radius:10px; }
+  .sbadge { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; color:#fff; font-weight:800; font-size:15px; flex:none; }
+  .sbadge.sA { background:#1d6fd8; } .sbadge.sB { background:#f08c00; }
+  .drop.small { min-height:150px; }
+  .drop.small .ic { width:50px; height:50px; }
+  .slot .stage video { max-height:42vh; }
+  .cmp-run { margin-top:14px; max-width:760px; margin-left:auto; margin-right:auto; }
+  .cmp-views { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .cv { background:#0b0f17; border-radius:12px; overflow:hidden; }
+  .cv-h { display:flex; align-items:center; gap:6px; padding:6px 8px; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; }
+  .cv-h .sbadge { width:22px; height:22px; font-size:12px; border-radius:6px; }
+  .cv canvas { width:100%; display:block; max-height:58vh; object-fit:contain; }
+  .cmp-time { text-align:center; font-weight:800; font-size:14px; color:var(--navy); margin-top:10px; font-variant-numeric:tabular-nums; }
+  .cmp-time.imp { color:var(--red); }
+  .vt-row.two { grid-template-columns:1fr 1fr; }
+  .shift-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:12px; font-size:12px; color:var(--muted); font-weight:700; }
+  .shift-row span { flex:1 0 100%; }
+  .shift-row .btn { min-height:38px; padding:6px 10px; font-size:12px; }
+  .shift-row b { min-width:56px; text-align:center; color:var(--navy); }
+  .cmp-metrics { display:grid; gap:0; font-size:13px; }
+  .cm-h, .cm-r { display:grid; grid-template-columns:minmax(0,1.6fr) 1fr 1fr 1fr; gap:6px; align-items:center; padding:8px 4px; border-bottom:1px solid var(--line); }
+  .cm-h { font-size:11px; font-weight:800; color:var(--muted); }
+  .cm-h .ta { color:#1d6fd8; } .cm-h .tb { color:#f08c00; }
+  .cm-r span { font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
+  .cm-r .cm-k { font-weight:600; color:#374151; white-space:normal; font-size:12px; }
+  .cm-r .cm-d { color:var(--navy); }
 
   /* ---------- 分析中HUD ---------- */
   #anaHud { position:fixed; inset:0; z-index:90; background:radial-gradient(ellipse at 50% 35%, #12305a 0%, #0a1426 55%, #050a14 100%); color:#cfe3ff; font-family:"SF Mono",Menlo,Consolas,monospace; display:flex; flex-direction:column; overflow:hidden; padding:max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); animation:fade .25s ease; }
@@ -372,6 +430,15 @@
 
     <!-- 1 動画 -->
     <section class="screen" data-step="1">
+      <div class="card modes-card">
+        <h2>どの分析をしますか？</h2>
+        <div class="modes" id="modes">
+          <button class="mode" data-mode="simple"><span class="lv">LEVEL 1</span><b>連続写真</b><span class="md">動画1本から連続写真のPDFを作る。いちばん手軽。</span></button>
+          <button class="mode" data-mode="pose"><span class="lv">LEVEL 2</span><b>骨格分析</b><span class="md">連続写真＋関節の角度・頭の動き・手の速さ・軌跡。</span></button>
+          <button class="mode" data-mode="cmp"><span class="lv">LEVEL 3</span><b>2スイング比較</b><span class="md">2つのスイングをインパクトでそろえて並べて比べる。</span></button>
+          <button class="mode soon" data-mode="dual"><span class="lv">LEVEL 4</span><b>2台同時撮影</b><span class="md">2方向の映像を同期して、腰・肩の回旋を計測。<em>準備中</em></span></button>
+        </div>
+      </div>
       <div class="split">
         <div class="card">
           <h2>撮影の前に確認しよう</h2>
@@ -476,6 +543,12 @@
               <button class="vt on" id="vtNum" aria-pressed="true"><i></i>数値</button>
               <button class="vt on" id="vtHead" aria-pressed="true"><i></i>頭の軌跡</button>
             </div>
+            <p class="label" style="margin:12px 0 6px">軌跡を表示する部位</p>
+            <div class="tchips" id="anaChips"></div>
+            <div class="bat-box hidden" id="anaBatBox">
+              <p class="bat-note" id="anaBat"></p>
+              <div class="bat-btns"><button class="btn" id="anaBatUndo">最後のタップを取り消す</button><button class="btn ghost" id="anaBatClear">全部消す</button></div>
+            </div>
             <button class="btn wide" id="anaImp" style="margin-top:8px">インパクト（推定）の瞬間へ</button>
           </div>
           <div class="col">
@@ -579,6 +652,141 @@
     </section>
   </div>
 
+  <!-- ============ 比べる ============ -->
+  <div id="viewCmp" class="hidden">
+    <section id="cmpSetup">
+      <div class="cmp-head">
+        <h2>2つのスイングを比べる</h2>
+        <p class="lead">別々の動画でも、1本の動画に入った2つのスイングでも比べられます。それぞれ構えから振り終わりまでの範囲を選んでください。2つは「手が一番速くなった瞬間」で自動的にそろえます。</p>
+      </div>
+      <div class="cmp-grid">
+        <div class="card slot" id="slotA">
+          <div class="slot-h"><span class="sbadge sA">A</span><input type="text" class="slot-name" value="スイングA" aria-label="スイングAの名前"></div>
+          <div class="slot-pick">
+            <label class="drop small">
+              <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div>
+              <strong>スイングAの動画を選ぶ</strong>
+              <input type="file" class="slot-file" accept="video/*">
+            </label>
+            
+          </div>
+          <div class="slot-body hidden">
+            <div class="stage"><video playsinline muted preload="auto"></video></div>
+            <div class="timeline">
+              <div class="track"></div><div class="sel"></div>
+              <div class="flag fs">始まり</div><div class="flag fe">終わり</div>
+              <input type="range" class="seek" min="0" max="1000" step="1" value="0" aria-label="再生位置">
+            </div>
+            <div class="ctrl">
+              <button class="btn" data-f="-5">«</button><button class="btn" data-f="-1">‹ 1</button>
+              <button class="btn dark play">▶</button>
+              <button class="btn" data-f="1">1 ›</button><button class="btn" data-f="5">»</button>
+            </div>
+            <div class="marks">
+              <button class="mark ss"><span class="k">▼ ここを始まりに</span><span class="v vs">--</span></button>
+              <button class="mark se"><span class="k">▼ ここを終わりに</span><span class="v ve">--</span></button>
+            </div>
+            <div class="summary"><span>使う長さ</span><b class="vd">--</b></div>
+            <button class="btn ghost wide slot-change">動画を選び直す</button>
+          </div>
+        </div>
+        <div class="card slot" id="slotB">
+          <div class="slot-h"><span class="sbadge sB">B</span><input type="text" class="slot-name" value="スイングB" aria-label="スイングBの名前"></div>
+          <div class="slot-pick">
+            <label class="drop small">
+              <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div>
+              <strong>スイングBの動画を選ぶ</strong>
+              <input type="file" class="slot-file" accept="video/*">
+            </label>
+            <button class="btn wide" id="sameAsA" style="margin-top:10px">Aと同じ動画を使う（1本に2スイング）</button>
+          </div>
+          <div class="slot-body hidden">
+            <div class="stage"><video playsinline muted preload="auto"></video></div>
+            <div class="timeline">
+              <div class="track"></div><div class="sel"></div>
+              <div class="flag fs">始まり</div><div class="flag fe">終わり</div>
+              <input type="range" class="seek" min="0" max="1000" step="1" value="0" aria-label="再生位置">
+            </div>
+            <div class="ctrl">
+              <button class="btn" data-f="-5">«</button><button class="btn" data-f="-1">‹ 1</button>
+              <button class="btn dark play">▶</button>
+              <button class="btn" data-f="1">1 ›</button><button class="btn" data-f="5">»</button>
+            </div>
+            <div class="marks">
+              <button class="mark ss"><span class="k">▼ ここを始まりに</span><span class="v vs">--</span></button>
+              <button class="mark se"><span class="k">▼ ここを終わりに</span><span class="v ve">--</span></button>
+            </div>
+            <div class="summary"><span>使う長さ</span><b class="vd">--</b></div>
+            <button class="btn ghost wide slot-change">動画を選び直す</button>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-run">
+        <button class="btn red big wide" id="cmpRun" disabled>2つを分析して比べる</button>
+        <p class="note">選手は自動で探して切り抜きます。分析には2つ合わせて1分ほどかかります。</p>
+      </div>
+    </section>
+
+    <section id="cmpResult" class="hidden">
+      <div class="split">
+        <div class="card sticky">
+          <div class="cmp-views">
+            <div class="cv"><div class="cv-h"><span class="sbadge sA">A</span><span id="cmpNameA"></span></div><canvas id="cmpCvA"></canvas></div>
+            <div class="cv"><div class="cv-h"><span class="sbadge sB">B</span><span id="cmpNameB"></span></div><canvas id="cmpCvB"></canvas></div>
+          </div>
+          <div class="cmp-time" id="cmpTime"></div>
+          <input type="range" id="cmpSeek" class="ana-seek" min="0" max="10" step="1" value="0" aria-label="そろえた時間">
+          <div class="ctrl3">
+            <button class="btn" id="cmpPrev" aria-label="前のコマ">‹</button>
+            <button class="btn dark" id="cmpPlay">▶ スロー再生</button>
+            <button class="btn" id="cmpNext" aria-label="次のコマ">›</button>
+          </div>
+          <div class="vt-row two">
+            <button class="vt on" id="cvtSkel" aria-pressed="true"><i></i>骨格</button>
+            <button class="vt on" id="cvtNum" aria-pressed="true"><i></i>数値</button>
+          </div>
+          <button class="btn wide" id="cmpImp" style="margin-top:8px">インパクト（推定）の瞬間へ</button>
+          <p class="label" style="margin:12px 0 6px">軌跡を表示する部位</p>
+          <div class="tchips" id="cmpChips"></div>
+          <div class="bat-box hidden" id="cmpBatBox">
+            <p class="bat-note" id="cmpBat"></p>
+            <div class="bat-btns"><button class="btn" id="cmpBatUndo">最後のタップを取り消す</button><button class="btn ghost" id="cmpBatClear">全部消す</button></div>
+          </div>
+          <div class="shift-row">
+            <span>Bのタイミング</span>
+            <button class="btn" id="shiftM">‹ 1コマ</button><b id="cmpShift">0コマ</b><button class="btn" id="shiftP">1コマ ›</button>
+            <button class="btn ghost" id="shiftR">戻す</button>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <p class="label">数値の比較</p>
+            <div class="cmp-metrics" id="cmpMetrics"></div>
+            <p class="note">2Dの映像からの推定値です。同じ位置・同じ向きから撮った動画どうしで比べてください。</p>
+          </div>
+          <div class="card">
+            <p class="label">グラフ（0＝インパクト推定。タップ・なぞるとその瞬間へ）</p>
+            <div class="charts" id="cmpCharts"></div>
+          </div>
+          <div class="card">
+            <p class="label">比較シートを保存（A4横のPDF）</p>
+            <div class="field"><input type="text" id="cmpTitle" placeholder="タイトル" aria-label="タイトル"></div>
+            <div class="row2">
+              <div class="field"><input type="text" id="cmpName" placeholder="名前" aria-label="名前"></div>
+              <div class="field"><input type="date" id="cmpDate" aria-label="日付"></div>
+            </div>
+            <div class="stack">
+              <button class="btn red big wide" id="cmpSave">アプリ内に保存</button>
+              <button class="btn wide" id="cmpDl" disabled>PDFをダウンロード</button>
+              <img class="sheet-prev hidden" id="cmpPrev5" alt="比較シート">
+              <button class="btn ghost wide" id="cmpBack">‹ 動画・範囲を選び直す</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- ============ 保存した資料 ============ -->
   <div id="viewLib" class="hidden">
     <div class="lib-head">
@@ -599,10 +807,14 @@
 </div>
 
 <nav class="tabbar">
-  <div class="tabbar-in">
+  <div class="tabbar-in three">
     <button class="tab on" id="tabCreate">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg>
       つくる
+    </button>
+    <button class="tab" id="tabCmp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="8.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="8.5" height="16" rx="1.5"/><path d="M6.2 8v8M17.8 8v8"/></svg>
+      比べる
     </button>
     <button class="tab" id="tabLib">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -719,6 +931,7 @@
     return true;
   }
   function goStep(n) {
+    if (S.mode === 'simple' && n === 4) n = S.step < 4 ? 5 : 3;   // 連続写真モードは分析を飛ばす
     if (!canGo(n)) return;
     if (S.step === 2) stopPlay();
     S.step = n; S.maxStep = Math.max(S.maxStep, n);
@@ -735,7 +948,7 @@
     if (n === 3) { seekCropPos(); requestAnimationFrame(resizeOverlay); }
     if (n === 4) showAnaState();
     if (n === 5) {
-      $('anaOpts').classList.toggle('hidden', !S.ana); $('anaOff').classList.toggle('hidden', !!S.ana);
+      $('anaOpts').classList.toggle('hidden', !S.ana); $('anaOff').classList.toggle('hidden', !!S.ana || S.mode === 'simple');
       if (!S.frames.length || S.dirty) generate(); else { renderFrames(); buildSheetNow(); }
     }
     if (n === 6) prepareSave();
@@ -747,11 +960,27 @@
     const back = $('backBtn'), next = $('nextBtn');
     back.style.display = S.step === 1 ? 'none' : '';
     $('actionbar').classList.toggle('single', S.step === 1);
-    $('actionbar').classList.toggle('hidden', S.step === 6 || !$('viewLib').classList.contains('hidden'));
-    const labels = { 1: '次へ：範囲を決める', 2: '次へ：切り抜き', 3: '次へ：分析', 4: S.ana ? '次へ：仕上げ' : '分析せずに次へ', 5: '次へ：保存' };
+    $('actionbar').classList.toggle('hidden', S.step === 6 || $('viewCreate').classList.contains('hidden'));
+    const labels = { 1: '次へ：範囲を決める', 2: '次へ：切り抜き', 3: S.mode === 'simple' ? '次へ：仕上げ' : '次へ：分析', 4: S.ana ? '次へ：仕上げ' : '分析せずに次へ', 5: '次へ：保存' };
     if (S.step === 1 && !video.duration) { next.textContent = '動画を選ぶ'; next.disabled = false; }
     else { next.textContent = labels[S.step] || '次へ'; next.disabled = !canGo(S.step + 1); }
   }
+  // モード（分析のレベル）
+  S.mode = (() => { try { return localStorage.getItem('swingMode') || 'pose'; } catch (_) { return 'pose'; } })();
+  function applyMode() {
+    document.querySelectorAll('#modes .mode').forEach(b => b.classList.toggle('on', b.dataset.mode === S.mode));
+    const simple = S.mode === 'simple', st = document.querySelectorAll('#stepper .st');
+    st[3].style.display = simple ? 'none' : '';
+    st[4].dataset.n = simple ? 4 : 5; st[5].dataset.n = simple ? 5 : 6;
+  }
+  document.querySelectorAll('#modes .mode').forEach(b => b.onclick = () => {
+    const m = b.dataset.mode;
+    if (m === 'dual') { toast('2台同時撮影は準備中です'); return; }
+    if (m === 'cmp') { showTab('cmp'); return; }
+    S.mode = m; try { localStorage.setItem('swingMode', m); } catch (_) {}
+    applyMode(); toast(m === 'simple' ? 'LEVEL 1：連続写真モード' : 'LEVEL 2：骨格分析モード');
+  });
+  applyMode();
   $('backBtn').onclick = () => goStep(S.step - 1);
   $('nextBtn').onclick = () => (S.step === 1 && !video.duration) ? $('file').click() : goStep(S.step + 1);
   document.querySelectorAll('#stepper .st').forEach((el, i) => {
@@ -759,20 +988,27 @@
   });
 
   // タブ
-  function showTab(lib) {
-    $('viewCreate').classList.toggle('hidden', lib);
+  let curTab = 'create';
+  function showTab(name) {
+    curTab = name;
+    const lib = name === 'lib', cmp = name === 'cmp', cr = name === 'create';
+    $('viewCreate').classList.toggle('hidden', !cr);
     $('viewLib').classList.toggle('hidden', !lib);
-    $('stepper').classList.toggle('hidden', lib);
-    document.body.classList.toggle('compact', !lib && S.step >= 2);
-    $('main').classList.toggle('lib', lib);
-    $('tabCreate').classList.toggle('on', !lib);
-    $('tabLib').classList.toggle('on', lib);
-    if (lib) { stopPlay(); loadLib(); }
+    $('viewCmp').classList.toggle('hidden', !cmp);
+    $('stepper').classList.toggle('hidden', !cr);
+    document.body.classList.toggle('compact', cr && S.step >= 2);
+    $('main').classList.toggle('lib', !cr);
+    $('tabCreate').classList.toggle('on', cr); $('tabCmp').classList.toggle('on', cmp); $('tabLib').classList.toggle('on', lib);
+    if (!cr) { stopPlay(); stopAnaPlay(); }
+    if (!cmp) { stopCmpPlay(); ['A', 'B'].forEach(k => CMP.slots[k].stop()); }
+    if (lib) loadLib();
+    if (cmp && !$('cmpResult').classList.contains('hidden')) requestAnimationFrame(cmpDraw);
     updateActions();
     window.scrollTo({ top: 0 });
   }
-  $('tabCreate').onclick = () => showTab(false);
-  $('tabLib').onclick = () => showTab(true);
+  $('tabCreate').onclick = () => showTab('create');
+  $('tabCmp').onclick = () => showTab('cmp');
+  $('tabLib').onclick = () => showTab('lib');
 
   // ================= 1 動画 =================
   $('file').addEventListener('change', e => { if (e.target.files[0]) loadFile(e.target.files[0]); });
@@ -1046,6 +1282,32 @@
     }
   };
 
+  // 動画 v の start〜end を1/30秒ごとに骨格分析する（c＝切り抜き範囲）
+  async function analyzeRange(v, start, end, c) {
+    const pose = await loadPose(); pose.reset();
+    HUD.t0 = performance.now(); HUD.ys = [];
+    const dur = end - start, n = Math.min(120, Math.max(10, Math.round(dur * 30) + 1));
+    const k = Math.min(1, 720 / c.h), kv = Math.min(1, 520 / c.h);
+    const work = document.createElement('canvas');
+    work.width = Math.round(c.w * k); work.height = Math.round(c.h * k);
+    const wg = work.getContext('2d');
+    const samples = []; let detected = 0;
+    for (let i = 0; i < n; i++) {
+      const t = start + dur * i / (n - 1);
+      await seekTo(t, v);
+      wg.drawImage(v, c.x, c.y, c.w, c.h, 0, 0, work.width, work.height);
+      const r = await detect(pose, work);
+      const view = document.createElement('canvas');
+      view.width = Math.round(c.w * kv); view.height = Math.round(c.h * kv);
+      view.getContext('2d').drawImage(work, 0, 0, view.width, view.height);
+      const lm = r && r.poseLandmarks ? r.poseLandmarks.map(q => [c.x + q.x * c.w, c.y + q.y * c.h, q.z * c.w, q.visibility]) : null;
+      samples.push({ t, lm, view });
+      if (lm) detected++;
+      HUD.frame(i, n, view, lm, c, detected);
+    }
+    return samples;
+  }
+
   async function runAnalysis() {
     stopAnaPlay();
     let pose;
@@ -1056,29 +1318,10 @@
     HUD.log();
     HUD.log('TRACK 33 JOINTS / FRAME', 'run');
     $('hTitle').textContent = '骨格を分析中';
-    let detected = 0;
-    const c = cropRect(), dur = S.end - S.start;
-    const n = Math.min(120, Math.max(10, Math.round(dur * 30) + 1));
-    const k = Math.min(1, 720 / c.h), kv = Math.min(1, 520 / c.h);
-    const work = document.createElement('canvas');
-    work.width = Math.round(c.w * k); work.height = Math.round(c.h * k);
-    const wg = work.getContext('2d');
-    const samples = [];
-    try {
-      for (let i = 0; i < n; i++) {
-        const t = S.start + dur * i / (n - 1);
-        await seekTo(t);
-        wg.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, work.width, work.height);
-        const r = await detect(pose, work);
-        const view = document.createElement('canvas');
-        view.width = Math.round(c.w * kv); view.height = Math.round(c.h * kv);
-        view.getContext('2d').drawImage(work, 0, 0, view.width, view.height);
-        const lm = r && r.poseLandmarks ? r.poseLandmarks.map(q => [c.x + q.x * c.w, c.y + q.y * c.h, q.z * c.w, q.visibility]) : null;
-        samples.push({ t, lm, view });
-        if (lm) detected++;
-        HUD.frame(i, n, view, lm, c, detected);
-      }
-    } catch (e) { HUD.close(); alert('分析中にエラーが起きました：' + (e.message || e)); return; }
+    const c = cropRect();
+    let samples;
+    try { samples = await analyzeRange(video, S.start, S.end, c); }
+    catch (e) { HUD.close(); alert('分析中にエラーが起きました：' + (e.message || e)); return; }
     HUD.log('COMPUTE ANGLES / SPEED / ROTATION', 'run');
     $('hTitle').textContent = '数値を計算中';
     await new Promise(r => setTimeout(r, 450));
@@ -1164,8 +1407,14 @@
       { title: '腰と肩の回転（推定）', unit: '°', zero: true, lines: [{ name: '腰', v: hipR, color: '#d62828' }, { name: '肩', v: shR, color: '#1d3557' }] },
       { title: '踏み出し幅', unit: '身長比 %', lines: [{ name: '両足首の間', v: stride, color: '#6a994e' }] }
     ];
+    const sMin = Math.min(...upTo(stride)), sMax = Math.max(...stride);
+    let ss = 0;
+    for (let i = 0; i <= imp; i++) if (stride[i] > sMin + 0.25 * (sMax - sMin)) { ss = i; break; }
+    while (ss > 0 && stride[ss - 1] < stride[ss] - 0.05) ss--;
+    const num = { speed: speed[imp], s2i: T[imp] - T[ss], headFwd: headFwd[imp], headBack: Math.min(0, ...upTo(headFwd)), headDown: Math.max(0, ...upTo(headDown)), stride: sMax, kneeF: kneeF[imp], kneeBmin: Math.min(...upTo(kneeB)) };
     const metrics = [
       { k: 'インパクト（推定）', v: fmt(T[imp]), s: '手が一番速くなった瞬間' },
+      { k: '踏み出し始め→インパクト', v: fmt(num.s2i), s: '足を踏み出し始めてから手の最速点まで' },
       { k: '手の最高速度', v: speed[imp].toFixed(1) + ' 身長/秒', s: 'バットを振る速さの目安' },
       { k: '頭の前への移動', v: pct(headFwd[imp]), s: '構え→インパクト（＋は投手側）' },
       { k: '頭が後ろへ下がった量', v: pct(Math.min(0, ...upTo(headFwd))), s: 'テイクバック中の最大' },
@@ -1177,7 +1426,7 @@
       { k: '肩の回転（インパクト時）', v: shR[imp].toFixed(0) + '°', s: '構えからの回転（推定）' },
       { k: '腰と肩の回転差（最大）', v: Math.max(0, ...upTo(sep)).toFixed(0) + '°', s: '腰が肩より先に回った量（推定・参考値）' }
     ];
-    return { samples, T, imp, charts, metrics, crop: { ...c }, F, B, body, dir, ser: { kneeF, kneeB, elbF, elbB, headFwd, headDown, speed, stride, hipR, shR } };
+    return { samples, T, imp, ss, num, charts, metrics, crop: { ...c }, F, B, body, dir, ser: { kneeF, kneeB, elbF, elbB, headFwd, headDown, speed, stride, hipR, shR } };
   }
 
   // 範囲内の任意の時刻の骨格（前後の分析結果から補間）
@@ -1207,6 +1456,7 @@
 
   function renderAnalysis() {
     const A = S.ana;
+    initAnaChips();
     $('anaSeek').max = A.samples.length - 1;
     $('metrics').innerHTML = '';
     A.metrics.forEach(m => {
@@ -1248,6 +1498,21 @@
     });
   }
   const VT = { skel: true, num: true, head: true };
+  const TRAIL = { part: 'none' };
+  function initAnaChips() {
+    trailChips('anaChips', () => TRAIL.part, id => {
+      TRAIL.part = id; $('anaBatBox').classList.toggle('hidden', id !== 'bat'); $('anaBat').textContent = batStatus(S.ana); setAnaIdx(anaIdx);
+    });
+    $('anaBatBox').classList.toggle('hidden', TRAIL.part !== 'bat'); $('anaBat').textContent = batStatus(S.ana);
+  }
+  $('anaCanvas').addEventListener('pointerdown', ev => {
+    if (TRAIL.part !== 'bat' || !S.ana) return;
+    stopAnaPlay();
+    setBatKey(S.ana, anaIdx, canvasToVideo($('anaCanvas'), ev, S.ana));
+    $('anaBat').textContent = batStatus(S.ana); setAnaIdx(anaIdx);
+  });
+  $('anaBatUndo').onclick = () => { undoBat(S.ana); $('anaBat').textContent = batStatus(S.ana); setAnaIdx(anaIdx); };
+  $('anaBatClear').onclick = () => { clearBat(S.ana); $('anaBat').textContent = batStatus(S.ana); setAnaIdx(anaIdx); };
   [['vtSkel', 'skel'], ['vtNum', 'num'], ['vtHead', 'head']].forEach(([id, k]) => {
     $(id).onclick = () => { VT[k] = !VT[k]; $(id).classList.toggle('on', VT[k]); $(id).setAttribute('aria-pressed', VT[k]); setAnaIdx(anaIdx); };
   });
@@ -1266,7 +1531,13 @@
       g.fillStyle = 'rgba(190,120,255,.95)'; g.beginPath(); g.arc(X(lm[0]), Y(lm[0]), 3.5 * u, 0, Math.PI * 2); g.fill();
       g.restore();
     }
+    if (TRAIL.part === 'bat') drawBatLine(g, A, i, A.crop.x, A.crop.y, s, u);
+    drawTrail(g, A, i, TRAIL.part, A.crop.x, A.crop.y, s, u);
     if (VT.skel) drawSkel(g, lm, A.crop.x, A.crop.y, s, Math.max(1.4, 1.8 * u));
+    if (TRAIL.part === 'bat' && !A.batInfo) {
+      g.fillStyle = 'rgba(255,77,94,.92)'; g.font = `bold ${Math.round(13 * u)}px "Hiragino Sans",sans-serif`; g.textAlign = 'center';
+      g.fillText('バットの先端をタップ', cv.width / 2, cv.height * 0.55); g.textAlign = 'left';
+    }
     if (VT.num) {
       const tag = (q, text, dx, dy, color) => {
         g.font = `bold ${Math.round(11 * u)}px "Hiragino Sans","Noto Sans JP",sans-serif`;
@@ -1317,7 +1588,7 @@
   window.addEventListener('resize', () => { if (S.step === 4 && S.ana) setAnaIdx(anaIdx); });
 
   function niceStep(r) { const p = Math.pow(10, Math.floor(Math.log10(r || 1))); const m = r / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
-  function drawChart(g, x, y, w, h, ch, T, imp, cur, s) {
+  function drawChart(g, x, y, w, h, ch, T, imp, cur, s, t0 = 0) {
     const L = 46 * s, R = 10 * s, Tp = 8 * s, Bt = 22 * s, pw = w - L - R, ph = h - Tp - Bt, n = T.length;
     let lo = Infinity, hi = -Infinity;
     ch.lines.forEach(l => l.v.forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); }));
@@ -1336,7 +1607,10 @@
     }
     const tmax = T[n - 1] || 1, xs = tmax > 2.5 ? 0.5 : 0.25;
     g.textAlign = 'center'; g.textBaseline = 'top';
-    for (let tt = 0; tt <= tmax + 1e-6; tt += xs) g.fillText(tt.toFixed(2) + '秒', x + L + pw * tt / tmax, y + Tp + ph + 5 * s);
+    for (let tt = Math.ceil(t0 / xs - 1e-6) * xs; tt <= t0 + tmax + 1e-6; tt += xs) {
+      const lbl = t0 ? (tt > 1e-6 ? '+' : '') + (Math.abs(tt) < 1e-6 ? '0' : tt.toFixed(2)) : tt.toFixed(2) + '秒';
+      g.fillText(lbl, x + L + pw * (tt - t0) / tmax, y + Tp + ph + 5 * s);
+    }
     if (lo < 0 && hi > 0) { g.strokeStyle = '#9ca3af'; g.beginPath(); g.moveTo(x + L, Y(0)); g.lineTo(x + L + pw, Y(0)); g.stroke(); }
     g.strokeStyle = '#e63946'; g.lineWidth = 1.5 * s; g.setLineDash([5 * s, 4 * s]);
     g.beginPath(); g.moveTo(X(imp), y + Tp); g.lineTo(X(imp), y + Tp + ph); g.stroke(); g.setLineDash([]);
@@ -1395,6 +1669,468 @@
     return cv;
   }
 
+  // ================= 部位の軌跡・バット先端の追跡 =================
+  const PARTS = [
+    { id: 'none', name: 'なし' },
+    { id: 'bat', name: 'バット先端', color: '#ff4d5e' },
+    { id: 'wrist', name: '手首', color: '#2ee6c8' },
+    { id: 'head', name: '頭', color: '#c9a0ff' },
+    { id: 'hip', name: '腰', color: '#ffd60a' },
+    { id: 'knee', name: '前ひざ', color: '#4da3ff' },
+    { id: 'ankle', name: '前足', color: '#a3d977' }
+  ];
+  function partPos(A, i, id) {
+    const l = A.samples[i].lm;
+    switch (id) {
+      case 'bat': return A.bat ? A.bat[i] : null;
+      case 'wrist': return [(l[15][0] + l[16][0]) / 2, (l[15][1] + l[16][1]) / 2];
+      case 'head': return [l[0][0], l[0][1]];
+      case 'hip': return [(l[23][0] + l[24][0]) / 2, (l[23][1] + l[24][1]) / 2];
+      case 'knee': return [l[A.F.knee][0], l[A.F.knee][1]];
+      case 'ankle': return [l[A.F.ank][0], l[A.F.ank][1]];
+    }
+    return null;
+  }
+  // upto コマ目までの軌跡（古いほど薄く）
+  function drawTrail(g, A, upto, id, tx, ty, s, u) {
+    const P = PARTS.find(p => p.id === id); if (!P || id === 'none') return;
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    let prev = null;
+    for (let i = 0; i <= upto; i++) {
+      const p = partPos(A, i, id); if (!p) { prev = null; continue; }
+      const x = (p[0] - tx) * s, y = (p[1] - ty) * s;
+      if (prev) {
+        g.globalAlpha = 0.25 + 0.75 * i / Math.max(1, upto);
+        g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = Math.max(2.5, 4.2 * u); g.beginPath(); g.moveTo(prev[0], prev[1]); g.lineTo(x, y); g.stroke();
+        g.strokeStyle = P.color; g.lineWidth = Math.max(1.5, 2.4 * u); g.beginPath(); g.moveTo(prev[0], prev[1]); g.lineTo(x, y); g.stroke();
+      }
+      prev = [x, y];
+    }
+    g.globalAlpha = 1;
+    const c = partPos(A, upto, id);
+    if (c) { g.fillStyle = P.color; g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, 1.5 * u); g.beginPath(); g.arc((c[0] - tx) * s, (c[1] - ty) * s, Math.max(3, 4.5 * u), 0, Math.PI * 2); g.fill(); g.stroke(); }
+    g.restore();
+  }
+
+  // バット先端：何コマかでタップした位置を「手からの角度と長さ」として持ち、間のコマを自動でつなぐ
+  function handPt(A, i) { const l = A.samples[i].lm; let x = 0, y = 0; [15, 16, 19, 20].forEach(k => { x += l[k][0]; y += l[k][1]; }); return [x / 4, y / 4]; }
+  const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+  function rebuildBat(A) {
+    const n = A.samples.length;
+    A.bat = null; A.batInfo = null;
+    if (!A.batKeys || !A.batKeys.length) return;
+    const K = new Map(); A.batKeys.forEach(k => K.set(k.i, k));          // 同じコマを打ち直したら新しい方
+    const keys = [...K.values()].sort((a, b) => a.i - b.i);
+    A.bat = new Array(n).fill(null);
+    const tip = (j, th, L) => { const h = handPt(A, j); return [h[0] + Math.cos(th) * L, h[1] + Math.sin(th) * L]; };
+    keys.forEach(k => { A.bat[k.i] = tip(k.i, k.th, k.L); });
+    // 手から先端へのベクトルを直線的に補間（バットがカメラ側を向くと短く見える動きに近くなる）
+    for (let q = 0; q < keys.length - 1; q++) {
+      const a = keys[q], b = keys[q + 1];
+      const ax = Math.cos(a.th) * a.L, ay = Math.sin(a.th) * a.L, bx = Math.cos(b.th) * b.L, by = Math.sin(b.th) * b.L;
+      for (let j = a.i + 1; j < b.i; j++) {
+        const f = (j - a.i) / (b.i - a.i), h = handPt(A, j);
+        A.bat[j] = [h[0] + ax + (bx - ax) * f, h[1] + ay + (by - ay) * f];
+      }
+    }
+    let vmax = 0;
+    for (let j = 1; j < n; j++) if (A.bat[j] && A.bat[j - 1]) vmax = Math.max(vmax, Math.hypot(A.bat[j][0] - A.bat[j - 1][0], A.bat[j][1] - A.bat[j - 1][1]) / A.body / (A.T[j] - A.T[j - 1] || 1 / 30));
+    A.batInfo = { keys: keys.length, from: keys[0].i, to: keys[keys.length - 1].i, vmax, keySet: new Set(keys.map(k => k.i)) };
+  }
+  function setBatKey(A, i, P) {
+    const h = handPt(A, i);
+    A.batKeys = A.batKeys || [];
+    A.batKeys.push({ i, th: Math.atan2(P[1] - h[1], P[0] - h[0]), L: Math.hypot(P[0] - h[0], P[1] - h[1]) });
+    rebuildBat(A);
+  }
+  function undoBat(A) { if (A && A.batKeys && A.batKeys.length) { A.batKeys.pop(); rebuildBat(A); } }
+  function clearBat(A) { if (A) { A.batKeys = []; rebuildBat(A); } }
+  // バットの棒（手→先端）を描く
+  function drawBatLine(g, A, i, tx, ty, s, u) {
+    if (!A.bat || !A.bat[i]) return;
+    const h = handPt(A, i), t = A.bat[i];
+    g.save(); g.lineCap = 'round';
+    g.strokeStyle = 'rgba(255,77,94,.55)'; g.lineWidth = Math.max(2, 3 * u);
+    g.beginPath(); g.moveTo((h[0] - tx) * s, (h[1] - ty) * s); g.lineTo((t[0] - tx) * s, (t[1] - ty) * s); g.stroke();
+    if (A.batInfo && A.batInfo.keySet.has(i)) {
+      g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.5, 2 * u);
+      g.beginPath(); g.arc((t[0] - tx) * s, (t[1] - ty) * s, Math.max(6, 8 * u), 0, Math.PI * 2); g.stroke();
+    }
+    g.restore();
+  }
+  function batStatus(A) {
+    if (!A || !A.batInfo) return '動画の上でバットの先端をタップしてください。構え・振り出し・インパクト・振り終わりなど、4コマ以上でタップすると、その間を自動でつなぎます。';
+    const b = A.batInfo;
+    return `${b.keys}コマでタップ済み（白い丸）。` + (b.keys < 4 ? 'もう少しタップすると軌道が正確になります。' : 'ずれているコマは、そのコマでタップし直すと直せます。') +
+      (b.keys >= 2 && b.vmax ? `　先端の最高速度（目安）：${b.vmax.toFixed(1)} 身長/秒` : '');
+  }
+  function trailChips(boxId, getPart, setPart) {
+    const box = $(boxId); box.innerHTML = '';
+    PARTS.forEach(p => {
+      const b = document.createElement('button'); b.className = 'tchip' + (getPart() === p.id ? ' on' : '');
+      b.innerHTML = p.color ? `<i style="background:${p.color}"></i>${p.name}` : p.name;
+      b.onclick = () => { setPart(p.id); box.querySelectorAll('.tchip').forEach(x => x.classList.toggle('on', x === b)); };
+      box.appendChild(b);
+    });
+  }
+  // キャンバス上のタップ位置 → 動画上の座標
+  function canvasToVideo(cv, ev, A, disp) {
+    const r = cv.getBoundingClientRect(), d = disp || A.crop;
+    return [d.x + (ev.clientX - r.left) / r.width * d.w, d.y + (ev.clientY - r.top) / r.height * d.h];
+  }
+  // ================= 比べる（2つのスイング） =================
+  const CMP = { slots: {}, idx: 0, n: 0, dt: 1 / 30, t0: 0, part: 'wrist', vt: { skel: true, num: true }, timer: null, ready: false };
+
+  function makeSlot(key) {
+    const el = $('slot' + key);
+    const q = sel => el.querySelector(sel);
+    const v = q('video');
+    const X = { key, el, v, start: null, end: null, A: null, shift: 0, name: () => q('.slot-name').value.trim() || ('スイング' + key) };
+    const upd = () => {
+      const d = v.duration || 1;
+      const a = X.start == null ? 0 : X.start / d, b = X.end == null ? 1 : X.end / d;
+      q('.sel').style.left = a * 100 + '%'; q('.sel').style.width = (b - a) * 100 + '%';
+      q('.fs').style.left = a * 100 + '%'; q('.fe').style.left = b * 100 + '%';
+      q('.vs').textContent = X.start == null ? '--' : fmt(X.start);
+      q('.ve').textContent = X.end == null ? '--' : fmt(X.end);
+      q('.vd').textContent = X.start != null && X.end != null ? fmt(X.end - X.start) : '--';
+      cmpReady();
+    };
+    X.load = (url) => {
+      X.start = X.end = null; X.A = null; X.shift = 0;
+      v.src = url; v.load();
+      v.onloadedmetadata = async () => {
+        try { await v.play(); v.pause(); } catch (_) {}
+        v.currentTime = 0; X.start = 0; X.end = v.duration;
+        q('.slot-body').classList.remove('hidden'); q('.slot-pick').classList.add('hidden');
+        upd();
+      };
+      v.onerror = () => alert('この動画はこのブラウザでは読み込めませんでした。');
+    };
+    q('.slot-file').addEventListener('change', e => { const f = e.target.files[0]; if (f) X.load(URL.createObjectURL(f)); });
+    const sk = q('.seek');
+    sk.addEventListener('input', () => { if (v.duration) { X.stop(); v.currentTime = v.duration * sk.value / 1000; } });
+    v.addEventListener('seeked', () => { sk.value = Math.round(v.currentTime / v.duration * 1000); });
+    v.addEventListener('timeupdate', () => {
+      if (X.playing && X.end != null && v.currentTime >= X.end) v.currentTime = X.start || 0;
+      if (v.duration) sk.value = Math.round(v.currentTime / v.duration * 1000);
+    });
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { X.stop(); v.currentTime = clamp(v.currentTime + (+b.dataset.f) * STEP_SEC, 0, v.duration); });
+    X.playing = false;
+    X.stop = () => { if (X.playing) { v.pause(); X.playing = false; q('.play').textContent = '▶'; } };
+    q('.play').onclick = () => {
+      if (X.playing) { X.stop(); return; }
+      if (X.start != null && (v.currentTime < X.start || v.currentTime >= (X.end ?? v.duration))) v.currentTime = X.start;
+      v.playbackRate = 0.25; v.play().catch(() => {}); X.playing = true; q('.play').textContent = '❚❚';
+    };
+    q('.ss').onclick = () => { X.stop(); X.start = v.currentTime; if (X.end != null && X.end - X.start < 0.1) X.end = null; X.A = null; upd(); };
+    q('.se').onclick = () => { X.stop(); X.end = v.currentTime; if (X.start != null && X.end - X.start < 0.1) X.start = null; X.A = null; upd(); };
+    q('.slot-change').onclick = () => { X.stop(); q('.slot-body').classList.add('hidden'); q('.slot-pick').classList.remove('hidden'); v.removeAttribute('src'); v.load(); X.start = X.end = null; X.A = null; cmpReady(); };
+    CMP.slots[key] = X;
+    return X;
+  }
+  makeSlot('A'); makeSlot('B');
+  $('sameAsA').onclick = () => {
+    const A = CMP.slots.A;
+    if (!A.v.currentSrc) { alert('先にスイングAの動画を選んでください。'); return; }
+    CMP.slots.B.load(A.v.currentSrc);
+    toast('Aと同じ動画を読み込みました。2つ目のスイングの範囲を選んでください');
+  };
+  function cmpReady() {
+    const ok = ['A', 'B'].every(k => { const X = CMP.slots[k]; return X.v.duration && X.start != null && X.end != null && X.end - X.start >= 0.3; });
+    $('cmpRun').disabled = !ok;
+    return ok;
+  }
+  cmpReady();
+
+  // 選手のまわりを自動で切り抜く（範囲の3コマで体を探して、その周りを広めに）
+  async function autoCrop(v, start, end) {
+    const pose = await loadPose(); pose.reset();
+    const k = Math.min(1, 720 / v.videoHeight), work = document.createElement('canvas');
+    work.width = Math.round(v.videoWidth * k); work.height = Math.round(v.videoHeight * k);
+    const wg = work.getContext('2d');
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, bh = 0;
+    for (const f of [0, 0.5, 0.85, 1]) {
+      await seekTo(start + (end - start) * f, v);
+      wg.drawImage(v, 0, 0, work.width, work.height);
+      const r = await detect(pose, work);
+      if (!r || !r.poseLandmarks) continue;
+      r.poseLandmarks.forEach(p => { const x = p.x * v.videoWidth, y = p.y * v.videoHeight; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+      bh = Math.max(bh, (y1 - y0));
+    }
+    if (!bh) return { x: 0, y: 0, w: v.videoWidth, h: v.videoHeight };
+    const mx = bh * 0.42, top = bh * 0.42, bot = bh * 0.1;
+    const cx0 = clamp(x0 - mx, 0, v.videoWidth), cx1 = clamp(x1 + mx, 0, v.videoWidth);
+    const cy0 = clamp(y0 - top, 0, v.videoHeight), cy1 = clamp(y1 + bot, 0, v.videoHeight);
+    return { x: cx0, y: cy0, w: cx1 - cx0, h: cy1 - cy0 };
+  }
+
+  $('cmpRun').onclick = async () => {
+    if (!cmpReady()) return;
+    ['A', 'B'].forEach(k => CMP.slots[k].stop());
+    HUD.open(); HUD.log('LOAD POSE MODEL', 'run');
+    try { await loadPose(); } catch (e) { HUD.close(); alert(e.message || e); return; }
+    HUD.log();
+    try {
+      for (const k of ['A', 'B']) {
+        const X = CMP.slots[k];
+        $('hTitle').textContent = `スイング${k}：選手を探しています`;
+        HUD.log(`SWING ${k} ／ LOCATE PLAYER`, 'run');
+        const c = await autoCrop(X.v, X.start, X.end);
+        HUD.log(`SWING ${k} ／ TRACK 33 JOINTS`, 'run');
+        $('hTitle').textContent = `スイング${k}を分析中`;
+        const samples = await analyzeRange(X.v, X.start, X.end, c);
+        if (samples.filter(s => s.lm).length < samples.length * 0.5) throw new Error(`スイング${k}で体をうまく読み取れませんでした。全身が映っているか確認してください。`);
+        X.A = computeAnalysis(samples, c); X.shift = 0;
+      }
+    } catch (e) { HUD.close(); alert(e.message || e); return; }
+    HUD.log('ALIGN AT PEAK HAND SPEED', 'run'); $('hTitle').textContent = '2つのスイングをそろえています';
+    await new Promise(r => setTimeout(r, 500));
+    HUD.log(); $('hTitle').textContent = '比較の準備完了';
+    await new Promise(r => setTimeout(r, 450));
+    HUD.close();
+    showCmpResult();
+  };
+  $('cmpBack').onclick = () => { stopCmpPlay(); $('cmpResult').classList.add('hidden'); $('cmpSetup').classList.remove('hidden'); window.scrollTo({ top: 0 }); };
+
+  // 手が一番速くなった瞬間を0秒として、2つの時間軸をそろえる
+  const impT = X => X.A.T[X.A.imp] + X.shift;
+  function cmpRange() {
+    const A = CMP.slots.A, B = CMP.slots.B;
+    const pre = Math.min(impT(A), impT(B)), post = Math.min(A.A.T[A.A.T.length - 1] - impT(A), B.A.T[B.A.T.length - 1] - impT(B));
+    return [-pre, Math.max(0, post)];
+  }
+  function idxAt(X, tau) { const T = X.A.T, dt = (T[T.length - 1] / (T.length - 1)) || 1 / 30; return clamp(Math.round((tau + impT(X)) / dt), 0, T.length - 1); }
+  function cmpTau(i) { const [a] = cmpRange(); return a + i * CMP.dt; }
+
+  function showCmpResult() {
+    $('cmpSetup').classList.add('hidden'); $('cmpResult').classList.remove('hidden');
+    $('cmpNameA').textContent = CMP.slots.A.name(); $('cmpNameB').textContent = CMP.slots.B.name();
+    $('cmpTitle').value = `比較：${CMP.slots.A.name()} × ${CMP.slots.B.name()}`;
+    if (!$('cmpDate').value) $('cmpDate').value = localDate();
+    cmpSetupAxis();
+    trailChips('cmpChips', () => CMP.part, id => { CMP.part = id; $('cmpBatBox').classList.toggle('hidden', id !== 'bat'); cmpBatText(); cmpDraw(); });
+    $('cmpBatBox').classList.toggle('hidden', CMP.part !== 'bat');
+    renderCmpMetrics();
+    cmpGoImpact();
+    window.scrollTo({ top: 0 });
+  }
+  function cmpSetupAxis() {
+    const [a, b] = cmpRange();
+    CMP.n = Math.max(2, Math.round((b - a) / CMP.dt) + 1);
+    $('cmpSeek').max = CMP.n - 1;
+    CMP.idx = clamp(CMP.idx, 0, CMP.n - 1);
+    $('cmpShift').textContent = (CMP.slots.B.shift >= 0 ? '+' : '') + Math.round(CMP.slots.B.shift * 30) + 'コマ';
+  }
+  function cmpGoImpact() { const [a] = cmpRange(); setCmpIdx(Math.round(-a / CMP.dt)); }
+  function setCmpIdx(i) { CMP.idx = clamp(i, 0, CMP.n - 1); $('cmpSeek').value = CMP.idx; cmpDraw(); }
+  function cmpDraw() {
+    if (!CMP.slots.A.A || !CMP.slots.B.A) return;
+    const tau = cmpTau(CMP.idx);
+    ['A', 'B'].forEach(k => {
+      const X = CMP.slots[k], A = X.A, i = idxAt(X, tau), sm = A.samples[i], cv = $('cmpCv' + k);
+      cv.width = sm.view.width; cv.height = sm.view.height;
+      const g = cv.getContext('2d'); g.drawImage(sm.view, 0, 0);
+      const s = cv.width / A.crop.w, u = cv.width / 300;
+      if (CMP.part === 'bat') drawBatLine(g, A, i, A.crop.x, A.crop.y, s, u);
+      drawTrail(g, A, i, CMP.part, A.crop.x, A.crop.y, s, u);
+      if (CMP.vt.skel) drawSkel(g, sm.lm, A.crop.x, A.crop.y, s, Math.max(1.3, 1.6 * u));
+      if (CMP.vt.num) {
+        const sr = A.ser;
+        const rows = [['前ひざ', Math.round(sr.kneeF[i]) + '°'], ['後ろひざ', Math.round(sr.kneeB[i]) + '°'], ['頭の移動', (sr.headFwd[i] >= 0 ? '+' : '') + sr.headFwd[i].toFixed(1) + '%'], ['手の速さ', sr.speed[i].toFixed(1)], ['踏み出し', Math.round(sr.stride[i]) + '%']];
+        const pw = 112 * u, rh = 16 * u, px = 6 * u, py = 6 * u;
+        g.fillStyle = 'rgba(10,20,38,.72)'; roundRect(g, px, py, pw, rows.length * rh + 8 * u, 7 * u); g.fill();
+        g.textBaseline = 'middle';
+        rows.forEach(([kk, vv], r) => {
+          const y = py + 4 * u + rh * r + rh / 2;
+          g.font = `${Math.round(9 * u)}px "Hiragino Sans","Noto Sans JP",sans-serif`; g.fillStyle = 'rgba(200,220,255,.8)'; g.textAlign = 'left'; g.fillText(kk, px + 7 * u, y);
+          g.font = `bold ${Math.round(10.5 * u)}px "SF Mono",Menlo,monospace`; g.fillStyle = '#fff'; g.textAlign = 'right'; g.fillText(vv, px + pw - 7 * u, y);
+        });
+        g.textAlign = 'left';
+      }
+      if (CMP.part === 'bat' && !A.batInfo) {
+        g.fillStyle = 'rgba(255,77,94,.9)'; g.font = `bold ${Math.round(12 * u)}px "Hiragino Sans",sans-serif`; g.textAlign = 'center';
+        g.fillText('バットの先端をタップ', cv.width / 2, cv.height - 14 * u); g.textAlign = 'left';
+      }
+    });
+    const isImp = Math.abs(tau) < CMP.dt / 2;
+    $('cmpTime').textContent = isImp ? 'インパクト（推定）' : `インパクトの ${Math.abs(tau).toFixed(2)}秒${tau < 0 ? '前' : '後'}`;
+    $('cmpTime').classList.toggle('imp', isImp);
+    drawCmpCharts(tau);
+  }
+  ['A', 'B'].forEach(k => {
+    $('cmpCv' + k).addEventListener('pointerdown', ev => {
+      if (CMP.part !== 'bat') return;
+      const X = CMP.slots[k], i = idxAt(X, cmpTau(CMP.idx));
+      setBatKey(X.A, i, canvasToVideo($('cmpCv' + k), ev, X.A)); CMP.lastBat = k;
+      cmpBatText(); cmpDraw();
+    });
+  });
+  $('cmpBatUndo').onclick = () => { if (CMP.lastBat) undoBat(CMP.slots[CMP.lastBat].A); cmpBatText(); cmpDraw(); };
+  $('cmpBatClear').onclick = () => { ['A', 'B'].forEach(k => clearBat(CMP.slots[k].A)); cmpBatText(); cmpDraw(); };
+  function cmpBatText() { $('cmpBat').textContent = `A：${batStatus(CMP.slots.A.A)}\nB：${batStatus(CMP.slots.B.A)}`; }
+  $('cmpSeek').addEventListener('input', () => { stopCmpPlay(); setCmpIdx(+$('cmpSeek').value); });
+  $('cmpPrev').onclick = () => { stopCmpPlay(); setCmpIdx(CMP.idx - 1); };
+  $('cmpNext').onclick = () => { stopCmpPlay(); setCmpIdx(CMP.idx + 1); };
+  $('cmpImp').onclick = () => { stopCmpPlay(); cmpGoImpact(); };
+  $('cmpPlay').onclick = () => {
+    if (CMP.timer) { stopCmpPlay(); return; }
+    if (CMP.idx >= CMP.n - 1) setCmpIdx(0);
+    $('cmpPlay').textContent = '❚❚ 止める';
+    CMP.timer = setInterval(() => { if (CMP.idx >= CMP.n - 1) stopCmpPlay(); else setCmpIdx(CMP.idx + 1); }, 1000 / 8);
+  };
+  function stopCmpPlay() { if (CMP.timer) { clearInterval(CMP.timer); CMP.timer = null; $('cmpPlay').textContent = '▶ スロー再生'; } }
+  [['cvtSkel', 'skel'], ['cvtNum', 'num']].forEach(([id, k]) => {
+    $(id).onclick = () => { CMP.vt[k] = !CMP.vt[k]; $(id).classList.toggle('on', CMP.vt[k]); $(id).setAttribute('aria-pressed', CMP.vt[k]); cmpDraw(); };
+  });
+  const shiftB = d => { const tau = cmpTau(CMP.idx); CMP.slots.B.shift += d / 30; cmpSetupAxis(); const [a] = cmpRange(); setCmpIdx(Math.round((tau - a) / CMP.dt)); renderCmpMetrics(); };
+  $('shiftM').onclick = () => shiftB(-1);
+  $('shiftP').onclick = () => shiftB(1);
+  $('shiftR').onclick = () => shiftB(-Math.round(CMP.slots.B.shift * 30));
+
+  const CMP_METRICS = [
+    ['speed', '手の最高速度', ' 身長/秒', 1], ['s2i', '踏み出し始め→インパクト', '秒', 2], ['headFwd', '頭の前への移動', '%', 1],
+    ['headBack', '頭が後ろへ下がった量', '%', 1], ['headDown', '頭の沈み込み', '%', 1], ['stride', '踏み出し幅', '%', 0],
+    ['kneeF', '前ひざ（インパクト時）', '°', 0], ['kneeBmin', '後ろひざ（一番曲がった時）', '°', 0]
+  ];
+  function renderCmpMetrics() {
+    const a = CMP.slots.A.A.num, b = CMP.slots.B.A.num, box = $('cmpMetrics');
+    box.innerHTML = '<div class="cm-h"><span></span><span class="ta">A</span><span class="tb">B</span><span>差（B−A）</span></div>';
+    CMP_METRICS.forEach(([k, label, unit, dg]) => {
+      let d = b[k] - a[k]; if (Math.abs(d) < 0.5 * Math.pow(10, -dg)) d = 0;
+      const row = document.createElement('div'); row.className = 'cm-r';
+      row.innerHTML = '<span class="cm-k"></span><span></span><span></span><span class="cm-d"></span>';
+      const sp = row.querySelectorAll('span');
+      sp[0].textContent = label; sp[1].textContent = a[k].toFixed(dg) + unit; sp[2].textContent = b[k].toFixed(dg) + unit;
+      sp[3].textContent = (d > 0 ? '+' : '') + d.toFixed(dg) + unit;
+      box.appendChild(row);
+    });
+  }
+  const CMP_CHARTS = [
+    ['kneeF', '前ひざの角度', '°'], ['kneeB', '後ろひざの角度', '°'], ['headFwd', '頭の前後の移動', '身長比 %', true],
+    ['headDown', '頭の上下の移動', '身長比 %', true], ['speed', '手の速さ', '身長/秒'], ['stride', '踏み出し幅', '身長比 %']
+  ];
+  function buildCmpChartBoxes() {
+    const box = $('cmpCharts'); box.innerHTML = '';
+    CMP_CHARTS.forEach(([k, title, unit]) => {
+      const el = document.createElement('div'); el.className = 'chart';
+      el.innerHTML = `<div class="ct">${title} <span>（${unit}）</span></div><canvas></canvas><div class="lg"><span><i style="background:#1d6fd8"></i>A</span><span><i style="background:#f08c00"></i>B</span></div>`;
+      const cv = el.querySelector('canvas');
+      const pick = ev => { const r = cv.getBoundingClientRect(), fr = (ev.clientX - r.left - 46) / (r.width - 56); setCmpIdx(Math.round(clamp(fr, 0, 1) * (CMP.n - 1))); };
+      cv.addEventListener('pointerdown', ev => { stopCmpPlay(); cv.setPointerCapture(ev.pointerId); pick(ev); });
+      cv.addEventListener('pointermove', ev => { if (ev.buttons) pick(ev); });
+      box.appendChild(el);
+    });
+  }
+  buildCmpChartBoxes();
+  function cmpSeries(k) {
+    const [a, b] = cmpRange(), out = {};
+    ['A', 'B'].forEach(key => { const X = CMP.slots[key]; out[key] = []; for (let i = 0; i < CMP.n; i++) out[key].push(X.A.ser[k][idxAt(X, a + i * CMP.dt)]); });
+    return out;
+  }
+  function drawCmpChart(g, x, y, w, h, k, zero, cur, s) {
+    const se = cmpSeries(k), [ta, tb] = cmpRange();
+    const T = Array.from({ length: CMP.n }, (_, i) => i * CMP.dt);
+    const imp = Math.round(-ta / CMP.dt);
+    const ch = { zero, lines: [{ v: se.A, color: '#1d6fd8' }, { v: se.B, color: '#f08c00' }] };
+    drawChart(g, x, y, w, h, ch, T, imp, cur, s, ta);
+  }
+  function drawCmpCharts(tau) {
+    document.querySelectorAll('#cmpCharts canvas').forEach((cv, ci) => {
+      const r = cv.getBoundingClientRect(); if (!r.width) return;
+      const d = devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      const g = cv.getContext('2d'); g.scale(d, d);
+      drawCmpChart(g, 0, 0, r.width, r.height, CMP_CHARTS[ci][0], !!CMP_CHARTS[ci][3], CMP.idx, 1);
+    });
+  }
+  window.addEventListener('resize', () => { if (!$('cmpResult').classList.contains('hidden')) cmpDraw(); });
+
+  // 比較シート（A4横1枚）
+  function buildCmpSheet() {
+    const W = 3508, H = 2480, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    const font = (sz, b) => `${b ? 'bold ' : ''}${sz}px "Hiragino Sans","Noto Sans JP",sans-serif`;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#1d3557'; g.fillRect(0, 0, W, 18);
+    g.textBaseline = 'top'; g.fillStyle = '#111'; g.font = font(60, true); g.fillText($('cmpTitle').value || 'スイング比較', 110, 64);
+    g.fillStyle = '#555'; g.font = font(30);
+    g.fillText('2つのスイングを「手が一番速くなった瞬間（インパクト推定）」でそろえて並べています。数値は2Dの映像からの推定です。', 110, 148);
+    g.textAlign = 'right'; g.fillStyle = '#333'; g.font = font(36);
+    g.fillText(`日付：${($('cmpDate').value || '').replaceAll('-', '/')}　　名前：${$('cmpName').value || '　　　　　　'}`, W - 110, 84);
+    g.textAlign = 'left';
+    const [ta, tb] = cmpRange(), cols = 8, lx = 110, lw = 150, gx = lx + lw, gw = W - gx - 110, gap = 18, cw = (gw - gap * (cols - 1)) / cols;
+    const asp = Math.max(CMP.slots.A.A.crop.h / CMP.slots.A.A.crop.w, CMP.slots.B.A.crop.h / CMP.slots.B.A.crop.w);
+    const chh = Math.min(560, cw * asp), top = 230;
+    ['A', 'B'].forEach((k, row) => {
+      const X = CMP.slots[k], A = X.A, y = top + row * (chh + 90);
+      g.fillStyle = row ? '#f08c00' : '#1d6fd8'; roundRect(g, lx, y, lw - 24, chh, 16); g.fill();
+      g.fillStyle = '#fff'; g.font = font(72, true); g.textAlign = 'center'; g.fillText(k, lx + (lw - 24) / 2, y + chh / 2 - 60);
+      g.font = font(24, true); wrap(g, X.name(), lw - 40).slice(0, 3).forEach((ln, li) => g.fillText(ln, lx + (lw - 24) / 2, y + chh / 2 + 30 + li * 30));
+      g.textAlign = 'left';
+      for (let c = 0; c < cols; c++) {
+        const tau = ta + (tb - ta) * c / (cols - 1), i = idxAt(X, tau), sm = A.samples[i];
+        const x = gx + c * (cw + gap);
+        const sc = Math.min(cw / sm.view.width, chh / sm.view.height), iw = sm.view.width * sc, ih = sm.view.height * sc, ox = x + (cw - iw) / 2;
+        g.fillStyle = '#0b0f17'; g.fillRect(x, y, cw, chh);
+        g.drawImage(sm.view, ox, y, iw, ih);
+        g.save(); g.beginPath(); g.rect(x, y, cw, chh); g.clip(); g.translate(ox, y);
+        const s = iw / A.crop.w;
+        if (CMP.part === 'bat') drawBatLine(g, A, i, A.crop.x, A.crop.y, s, iw / 220);
+        drawTrail(g, A, i, CMP.part, A.crop.x, A.crop.y, s, iw / 220);
+        if (CMP.vt.skel) drawSkel(g, sm.lm, A.crop.x, A.crop.y, s, Math.max(2, iw / 170));
+        g.restore();
+        g.strokeStyle = '#999'; g.lineWidth = 3; g.strokeRect(x, y, cw, chh);
+        if (row === 0) {
+          g.fillStyle = Math.abs(tau) < 0.02 ? '#e63946' : '#333'; g.font = font(28, true); g.textAlign = 'center';
+          g.fillText(Math.abs(tau) < 0.02 ? 'インパクト' : `${tau > 0 ? '+' : ''}${tau.toFixed(2)}秒`, x + cw / 2, y + chh + 14);
+          g.textAlign = 'left';
+        }
+      }
+    });
+    // 数値の比較
+    const my = top + 2 * (chh + 90) + 10, mcols = 4, mw = (W - 220 - 3 * 30) / mcols, mh = 190;
+    const a = CMP.slots.A.A.num, b = CMP.slots.B.A.num;
+    CMP_METRICS.forEach(([k, label, unit, dg], i) => {
+      const x = 110 + (i % mcols) * (mw + 30), y = my + Math.floor(i / mcols) * (mh + 24);
+      let d = b[k] - a[k]; if (Math.abs(d) < 0.5 * Math.pow(10, -dg)) d = 0;
+      g.fillStyle = '#f4f6f9'; roundRect(g, x, y, mw, mh, 18); g.fill();
+      g.fillStyle = '#555'; g.font = font(28, true); g.fillText(label, x + 28, y + 20);
+      g.font = font(46, true); g.fillStyle = '#1d6fd8'; g.fillText('A ' + a[k].toFixed(dg) + unit, x + 28, y + 70);
+      g.fillStyle = '#f08c00'; g.fillText('B ' + b[k].toFixed(dg) + unit, x + 28 + mw / 2 - 10, y + 70);
+      g.fillStyle = '#666'; g.font = font(28); g.fillText(`差（B−A）${d > 0 ? '+' : ''}${d.toFixed(dg)}${unit}`, x + 28, y + 138);
+    });
+    // グラフ3つ
+    const gy = my + 2 * (mh + 24) + 10, gh = H - gy - 70, gw3 = (W - 220 - 60) / 3;
+    [['headFwd', '頭の前後の移動（身長比%）', true], ['speed', '手の速さ（身長/秒）', false], ['kneeF', '前ひざの角度（°）', false]].forEach(([k, t, z], i) => {
+      const x = 110 + i * (gw3 + 30);
+      g.strokeStyle = '#dde2ea'; g.lineWidth = 3; roundRect(g, x, gy, gw3, gh, 18); g.stroke();
+      g.fillStyle = '#111'; g.font = font(32, true); g.fillText(t, x + 26, gy + 18);
+      g.font = font(26, true); g.fillStyle = '#1d6fd8'; g.fillText('━ A', x + gw3 - 210, gy + 22); g.fillStyle = '#f08c00'; g.fillText('━ B', x + gw3 - 110, gy + 22);
+      if (gh > 220) drawCmpChart(g, x + 10, gy + 70, gw3 - 30, gh - 85, k, z, null, 2.3);
+    });
+    return cv;
+  }
+  $('cmpSave').onclick = async () => {
+    busy('比較シートを作成中…');
+    await new Promise(r => setTimeout(r, 30));
+    try {
+      const sheet = buildCmpSheet(), url = sheet.toDataURL('image/jpeg', 0.9);
+      const title = $('cmpTitle').value || 'スイング比較';
+      const c = s => String(s || '').replace(/[\\/:*?"<>|\r\n]/g, '').trim();
+      const fileName = [c($('cmpDate').value), c(title), c($('cmpName').value)].filter(Boolean).join('_') + '.pdf';
+      const blob = makePdf([url], title);
+      const th = document.createElement('canvas'); th.width = 640; th.height = Math.round(640 * sheet.height / sheet.width);
+      th.getContext('2d').drawImage(sheet, 0, 0, th.width, th.height);
+      await DB.add({ title, name: $('cmpName').value.trim(), date: $('cmpDate').value, frames: '比較', duration: '', fileName, created: Date.now(), pdf: blob, thumb: th.toDataURL('image/jpeg', 0.8) });
+      libCache = null;
+      CMP.lastPdf = { blob, fileName };
+      $('cmpPrev5').src = url; $('cmpPrev5').classList.remove('hidden');
+      $('cmpDl').disabled = false;
+      toast('比較シートを「保存した資料」に保存しました');
+    } catch (e) { alert('保存できませんでした：' + (e.message || e)); }
+    busy(false);
+  };
+  $('cmpDl').onclick = () => { if (CMP.lastPdf) downloadBlob(CMP.lastPdf.blob, CMP.lastPdf.fileName); };
+
   // ================= 5 仕上げ =================
   document.querySelectorAll('#countChips .chip').forEach(c => c.onclick = () => {
     if (+c.dataset.n === S.count) return;
@@ -1413,17 +2149,17 @@
 
   function cropRect() { return S.crop || { x: 0, y: 0, w: video.videoWidth, h: video.videoHeight }; }
 
-  function seekTo(t) {
+  function seekTo(t, v = video) {
     return new Promise(resolve => {
       let fin = false;
       const end = () => { if (!fin) { fin = true; resolve(); } };
       const onSeeked = () => {
-        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(() => end());
+        if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => end());
         setTimeout(end, 250);
       };
-      if (Math.abs(video.currentTime - t) < 0.0005) { setTimeout(end, 50); return; }
-      video.addEventListener('seeked', onSeeked, { once: true });
-      video.currentTime = t;
+      if (Math.abs(v.currentTime - t) < 0.0005) { setTimeout(end, 50); return; }
+      v.addEventListener('seeked', onSeeked, { once: true });
+      v.currentTime = t;
       setTimeout(end, 3000);
     });
   }
