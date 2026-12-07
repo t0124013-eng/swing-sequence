@@ -1,0 +1,17 @@
+{
+  "name": "スイング連続写真メーカー",
+  "short_name": "連続写真",
+  "description": "スイング動画から連続写真のPDFを作るアプリ。動画は端末の中だけで処理します。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1426",
+  "theme_color": "#14213d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
