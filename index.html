@@ -190,6 +190,30 @@
   .guide span { display:block; font-size:12px; color:var(--muted); line-height:1.55; margin-top:2px; }
   @media (min-width: 700px) { .guide { grid-template-columns:1fr 1fr; } }
 
+  /* ---------- 分析 ---------- */
+  .ana-feats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 14px; }
+  .ana-feats div { background:#f6f8fb; border-radius:12px; padding:10px 6px; font-size:12px; text-align:center; font-weight:700; color:#374151; }
+  .ana-feats b { display:block; font-size:22px; margin-bottom:2px; }
+  .ana-view { position:relative; background:#0b0f17; border-radius:12px; overflow:hidden; }
+  .ana-view canvas { max-width:100%; max-height:56vh; display:block; margin:0 auto; }
+  .ana-time { position:absolute; left:10px; top:10px; background:rgba(0,0,0,.65); color:#fff; font-size:13px; font-weight:700; padding:4px 10px; border-radius:20px; font-variant-numeric:tabular-nums; }
+  .ana-time.imp { background:var(--red); }
+  .ana-seek { width:100%; margin:12px 0 6px; accent-color:var(--navy2); }
+  .ctrl3 { display:grid; grid-template-columns:1fr 2fr 1fr; gap:8px; }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .met { background:#f6f8fb; border-radius:12px; padding:10px 12px; }
+  .met .mk { font-size:12px; color:var(--muted); font-weight:700; }
+  .met .mv { font-size:20px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin:2px 0; white-space:nowrap; }
+  .met .ms { font-size:11px; color:#9aa3af; line-height:1.4; }
+  .charts { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+  .chart { border:1px solid var(--line); border-radius:12px; padding:10px 10px 8px; }
+  .chart .ct { font-size:13px; font-weight:800; }
+  .chart .ct span { font-weight:600; color:var(--muted); font-size:11px; }
+  .chart canvas { width:100%; height:150px; display:block; touch-action:none; cursor:crosshair; }
+  .chart .lg { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#4b5563; }
+  .chart .lg i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+  .note { font-size:12px; color:var(--muted); margin:10px 0 0; line-height:1.6; }
+
   /* ---------- オープニング ---------- */
   #splash { position:fixed; inset:0; z-index:100; background:radial-gradient(ellipse at 50% 40%, #12305a 0%, #0a1426 55%, #050a14 100%); color:#cfe3ff; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; cursor:pointer; transition:opacity .5s ease, visibility .5s; font-family:"SF Mono",Menlo,Consolas,monospace; }
   #splash.out { opacity:0; visibility:hidden; }
@@ -287,8 +311,9 @@
     <div class="st" data-n="1">動画</div>
     <div class="st" data-n="2">範囲</div>
     <div class="st" data-n="3">切り抜き</div>
-    <div class="st" data-n="4">仕上げ</div>
-    <div class="st" data-n="5">保存</div>
+    <div class="st" data-n="4">分析</div>
+    <div class="st" data-n="5">仕上げ</div>
+    <div class="st" data-n="6">保存</div>
   </nav>
 </header>
 
@@ -375,8 +400,48 @@
       </div>
     </section>
 
-    <!-- 4 仕上げ -->
+    <!-- 4 分析 -->
     <section class="screen" data-step="4">
+      <div class="card one" id="anaIntro">
+        <h2>骨格で分析する（任意）</h2>
+        <p class="lead">AIが体の関節の位置を1コマずつ読み取り、動きの変化を数値とグラフにします。処理はこの端末の中だけで行います。</p>
+        <div class="ana-feats">
+          <div><b>🦵</b>ひざの角度</div><div><b>💪</b>ひじの角度</div><div><b>🎯</b>頭の移動</div>
+          <div><b>⚡</b>手の速さ</div><div><b>🔄</b>腰と肩の回転</div><div><b>👣</b>踏み出し幅</div>
+        </div>
+        <button class="btn red big wide" id="anaRun">分析をはじめる</button>
+        <p class="note">2秒分の動画で数十秒ほどかかります（初回は分析の部品を読み込むため、通信が必要です）。分析しない場合は下の「分析せずに次へ」で進めます。</p>
+      </div>
+      <div id="anaResult" class="hidden">
+        <div class="split">
+          <div class="card sticky">
+            <div class="ana-view"><canvas id="anaCanvas"></canvas><div class="ana-time" id="anaTime"></div></div>
+            <input type="range" id="anaSeek" class="ana-seek" min="0" max="10" step="1" value="0" aria-label="分析するコマ">
+            <div class="ctrl3">
+              <button class="btn" id="anaPrev" aria-label="前のコマ">‹</button>
+              <button class="btn dark" id="anaPlay">▶ スロー再生</button>
+              <button class="btn" id="anaNext" aria-label="次のコマ">›</button>
+            </div>
+            <button class="btn wide" id="anaImp" style="margin-top:8px">インパクト（推定）の瞬間へ</button>
+          </div>
+          <div class="col">
+            <div class="card">
+              <p class="label">主な数値</p>
+              <div class="metrics" id="metrics"></div>
+              <p class="note">数値は2Dの映像から推定した値です。撮る位置や角度で変わるので、同じ位置から撮った動画どうしで比べてください。腰と肩の回転は奥行きの推定を使うため、特に目安としてご覧ください。</p>
+            </div>
+            <div class="card">
+              <p class="label">グラフ（タップ・なぞるとその瞬間を表示／赤い点線＝インパクト推定）</p>
+              <div class="charts" id="charts"></div>
+              <button class="btn ghost" id="anaRedo" style="margin-top:8px">もう一度分析する</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 仕上げ -->
+    <section class="screen" data-step="5">
       <div class="split">
         <div class="col">
           <div class="card">
@@ -409,20 +474,33 @@
               <div><div class="t">メモ欄をつける</div><div class="s">オフにすると写真が大きくなります</div></div>
               <label class="tog"><input type="checkbox" id="memo" checked><span></span></label>
             </div>
+            <div id="anaOpts" class="hidden">
+              <div class="switch">
+                <div><div class="t">骨格の線を写真に重ねる</div><div class="s">連続写真（PDF）に骨格の線が入ります</div></div>
+                <label class="tog"><input type="checkbox" id="skel" checked><span></span></label>
+              </div>
+              <div class="switch">
+                <div><div class="t">2ページ目に分析をつける</div><div class="s">主な数値と6つのグラフ</div></div>
+                <label class="tog"><input type="checkbox" id="anaPage" checked><span></span></label>
+              </div>
+            </div>
+            <p class="note" id="anaOff">「分析」で骨格を分析すると、骨格の線や分析グラフもPDFに入れられます。</p>
           </div>
           <div class="card">
             <p class="label">プレビュー</p>
             <img class="sheet-prev" id="prev4" alt="シートのプレビュー">
+            <img class="sheet-prev hidden" id="prev4b" alt="分析ページのプレビュー" style="margin-top:10px">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 保存 -->
-    <section class="screen" data-step="5">
+    <!-- 6 保存 -->
+    <section class="screen" data-step="6">
       <div class="split">
         <div class="card sticky">
           <img class="sheet-prev" id="prev5" alt="完成したシート">
+          <img class="sheet-prev hidden" id="prev5b" alt="分析ページ" style="margin-top:10px">
           <p class="lead" style="margin:10px 0 0">iPhone・iPadは画像を長押しすると「写真に保存」できます。</p>
         </div>
         <div class="card">
@@ -554,7 +632,7 @@
   function canGo(n) {
     if (n >= 2 && !video.duration) return false;
     if (n >= 3 && !(S.start !== null && S.end !== null && S.end - S.start >= 0.1)) return false;
-    if (n >= 5 && !S.frames.length) return false;
+    if (n >= 6 && !S.frames.length) return false;
     return true;
   }
   function goStep(n) {
@@ -572,8 +650,13 @@
     else if (n === 3) $('stage3').prepend(video);
     else $('videoHolder').appendChild(video);
     if (n === 3) { seekCropPos(); requestAnimationFrame(resizeOverlay); }
-    if (n === 4 && (!S.frames.length || S.dirty)) generate();
-    if (n === 5) prepareSave();
+    if (n === 4) showAnaState();
+    if (n === 5) {
+      $('anaOpts').classList.toggle('hidden', !S.ana); $('anaOff').classList.toggle('hidden', !!S.ana);
+      if (!S.frames.length || S.dirty) generate(); else { renderFrames(); buildSheetNow(); }
+    }
+    if (n === 6) prepareSave();
+    if (n !== 4) stopAnaPlay();
     updateActions();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -581,8 +664,8 @@
     const back = $('backBtn'), next = $('nextBtn');
     back.style.display = S.step === 1 ? 'none' : '';
     $('actionbar').classList.toggle('single', S.step === 1);
-    $('actionbar').classList.toggle('hidden', S.step === 5 || !$('viewLib').classList.contains('hidden'));
-    const labels = { 1: '次へ：範囲を決める', 2: '次へ：切り抜き', 3: '次へ：仕上げ', 4: '次へ：保存' };
+    $('actionbar').classList.toggle('hidden', S.step === 6 || !$('viewLib').classList.contains('hidden'));
+    const labels = { 1: '次へ：範囲を決める', 2: '次へ：切り抜き', 3: '次へ：分析', 4: S.ana ? '次へ：仕上げ' : '分析せずに次へ', 5: '次へ：保存' };
     if (S.step === 1 && !video.duration) { next.textContent = '動画を選ぶ'; next.disabled = false; }
     else { next.textContent = labels[S.step] || '次へ'; next.disabled = !canGo(S.step + 1); }
   }
@@ -616,7 +699,7 @@
   drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
 
   function loadFile(f) {
-    S.fileName = f.name; S.start = S.end = null; S.crop = null; S.frames = []; S.dirty = true; S.saved = null; S.maxStep = 1;
+    S.fileName = f.name; S.start = S.end = null; S.crop = null; S.frames = []; S.dirty = true; S.ana = null; S.saved = null; S.maxStep = 1;
     if (video.src) URL.revokeObjectURL(video.src);
     busy('動画を読み込み中…');
     video.src = URL.createObjectURL(f);
@@ -663,12 +746,12 @@
   $('setStart').onclick = () => {
     stopPlay(); S.start = video.currentTime;
     if (S.end !== null && S.end - S.start < 0.1) S.end = null;
-    S.dirty = true; updateMarks();
+    S.dirty = true; S.ana = null; updateMarks();
   };
   $('setEnd').onclick = () => {
     stopPlay(); S.end = video.currentTime;
     if (S.start !== null && S.end - S.start < 0.1) S.start = null;
-    S.dirty = true; updateMarks();
+    S.dirty = true; S.ana = null; updateMarks();
   };
   function updateMarks() {
     $('startLabel').textContent = S.start === null ? '--' : fmt(S.start);
@@ -721,9 +804,9 @@
   overlay.addEventListener('pointerup', () => {
     dragFrom = null;
     if (S.crop && (S.crop.w < video.videoWidth * 0.05 || S.crop.h < video.videoHeight * 0.05)) S.crop = null;
-    S.dirty = true; drawOverlay(); drawCropBadge();
+    S.dirty = true; S.ana = null; drawOverlay(); drawCropBadge();
   });
-  $('resetCrop').onclick = () => { S.crop = null; S.dirty = true; drawOverlay(); drawCropBadge(); };
+  $('resetCrop').onclick = () => { S.crop = null; S.dirty = true; S.ana = null; drawOverlay(); drawCropBadge(); };
   function drawCropBadge() {
     $('cropBadge').textContent = S.crop ? `✂ 黄色の枠の中を使います（${Math.round(S.crop.w)}×${Math.round(S.crop.h)}）` : '今は動画全体を使います。動画の上をなぞると切り抜けます';
     $('cropBadge').classList.toggle('on', !!S.crop);
@@ -740,7 +823,317 @@
     octx.strokeStyle = '#ffd60a'; octx.lineWidth = 3 * k; octx.strokeRect(x, y, w, h);
   }
 
-  // ================= 4 仕上げ =================
+  // ================= 4 分析（骨格） =================
+  // MediaPipe Pose（Google）を必要になった時だけ読み込む。画像はこの端末の中で処理される。
+  const MP_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/';
+  const BONES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32],[0,11],[0,12]];
+  const JOINTS = [0,11,12,13,14,15,16,23,24,25,26,27,28];
+  let poseP = null, anaIdx = 0, anaTimer = null;
+
+  function loadPose() {
+    return poseP || (poseP = new Promise((res, rej) => {
+      const sc = document.createElement('script');
+      sc.src = MP_BASE + 'pose.js'; sc.crossOrigin = 'anonymous';
+      sc.onload = async () => {
+        try {
+          const p = new window.Pose({ locateFile: f => MP_BASE + f });
+          p.setOptions({ modelComplexity: 1, smoothLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+          await p.initialize(); res(p);
+        } catch (e) { poseP = null; rej(e); }
+      };
+      sc.onerror = () => { poseP = null; sc.remove(); rej(new Error('分析の部品を読み込めませんでした。通信できる場所でもう一度お試しください。')); };
+      document.head.appendChild(sc);
+    }));
+  }
+  function detect(pose, img) {
+    return new Promise((res, rej) => { pose.onResults(r => res(r)); pose.send({ image: img }).catch(rej); });
+  }
+  const useSkel = () => !!(S.ana && $('skel').checked);
+
+  function showAnaState() {
+    $('anaIntro').classList.toggle('hidden', !!S.ana);
+    $('anaResult').classList.toggle('hidden', !S.ana);
+    if (S.ana) requestAnimationFrame(() => setAnaIdx(anaIdx));
+  }
+  $('anaRun').onclick = runAnalysis;
+  $('anaRedo').onclick = runAnalysis;
+
+  async function runAnalysis() {
+    stopAnaPlay();
+    let pose;
+    busy('分析の準備中…（初回は部品の読み込みに少し時間がかかります）');
+    try { pose = await loadPose(); } catch (e) { busy(false); alert(e.message || e); return; }
+    pose.reset();
+    const c = cropRect(), dur = S.end - S.start;
+    const n = Math.min(120, Math.max(10, Math.round(dur * 30) + 1));
+    const k = Math.min(1, 720 / c.h), kv = Math.min(1, 520 / c.h);
+    const work = document.createElement('canvas');
+    work.width = Math.round(c.w * k); work.height = Math.round(c.h * k);
+    const wg = work.getContext('2d');
+    const samples = [];
+    try {
+      for (let i = 0; i < n; i++) {
+        busy(`骨格を分析中… ${i + 1} / ${n}`, i / n);
+        const t = S.start + dur * i / (n - 1);
+        await seekTo(t);
+        wg.drawImage(video, c.x, c.y, c.w, c.h, 0, 0, work.width, work.height);
+        const r = await detect(pose, work);
+        const view = document.createElement('canvas');
+        view.width = Math.round(c.w * kv); view.height = Math.round(c.h * kv);
+        view.getContext('2d').drawImage(work, 0, 0, view.width, view.height);
+        const lm = r && r.poseLandmarks ? r.poseLandmarks.map(q => [c.x + q.x * c.w, c.y + q.y * c.h, q.z * c.w, q.visibility]) : null;
+        samples.push({ t, lm, view });
+      }
+    } catch (e) { busy(false); alert('分析中にエラーが起きました：' + (e.message || e)); return; }
+    busy(false);
+    if (samples.filter(x => x.lm).length < samples.length * 0.5) {
+      alert('体をうまく読み取れませんでした。\n全身が映っているか、切り抜きの枠が選手を囲めているか確認してください。');
+      return;
+    }
+    S.ana = computeAnalysis(samples, c);
+    anaIdx = S.ana.imp;
+    renderAnalysis(); showAnaState(); updateActions();
+    if (S.frames.length) { renderFrames(); scheduleSheet(); }
+  }
+
+  function computeAnalysis(samples, c) {
+    let last = samples.find(x => x.lm).lm;
+    samples.forEach(x => { if (x.lm) last = x.lm; else x.lm = last; });
+    const L = samples.map(x => x.lm), T = samples.map(x => x.t - samples[0].t), n = L.length;
+    const P = (l, i) => [l[i][0], l[i][1]];
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const ang = (a, b, d) => {
+      const v1 = [a[0] - b[0], a[1] - b[1]], v2 = [d[0] - b[0], d[1] - b[1]];
+      const m = Math.hypot(...v1) * Math.hypot(...v2) || 1;
+      return Math.acos(clamp((v1[0] * v2[0] + v1[1] * v2[1]) / m, -1, 1)) * 180 / Math.PI;
+    };
+    const median = a => { const q = [...a].sort((x, y) => x - y); return q[Math.floor(q.length / 2)]; };
+    const smooth = (a, w = 3) => a.map((_, i) => { let s2 = 0, c2 = 0; for (let j = i - (w >> 1); j <= i + (w >> 1); j++) if (j >= 0 && j < a.length) { s2 += a[j]; c2++; } return s2 / c2; });
+    const med = (a, w = 5) => a.map((_, i) => median(a.slice(Math.max(0, i - (w >> 1)), i + (w >> 1) + 1)));
+    const body = median(L.map(l => dist(P(l, 0), mid(P(l, 27), P(l, 28))))) || 1;
+
+    // 投手側（前）の足＝大きく動いた方の足首。動いた向き＝投手の方向
+    const move = i => Math.max(...L.map(l => Math.abs(l[i][0] - L[0][i][0])));
+    const frontL = move(27) >= move(28);
+    const fa = frontL ? 27 : 28;
+    let maxd = 0, dir = 1;
+    L.forEach(l => { const d = l[fa][0] - L[0][fa][0]; if (Math.abs(d) > maxd) { maxd = Math.abs(d); dir = Math.sign(d) || 1; } });
+    const F = frontL ? { hip: 23, knee: 25, ank: 27, sh: 11, el: 13, wr: 15 } : { hip: 24, knee: 26, ank: 28, sh: 12, el: 14, wr: 16 };
+    const B = frontL ? { hip: 24, knee: 26, ank: 28, sh: 12, el: 14, wr: 16 } : { hip: 23, knee: 25, ank: 27, sh: 11, el: 13, wr: 15 };
+
+    const kneeF = smooth(L.map(l => ang(P(l, F.hip), P(l, F.knee), P(l, F.ank))));
+    const kneeB = smooth(L.map(l => ang(P(l, B.hip), P(l, B.knee), P(l, B.ank))));
+    const elbF = smooth(L.map(l => ang(P(l, F.sh), P(l, F.el), P(l, F.wr))));
+    const elbB = smooth(L.map(l => ang(P(l, B.sh), P(l, B.el), P(l, B.wr))));
+    const h0 = P(L[0], 0);
+    const headFwd = smooth(L.map(l => (l[0][0] - h0[0]) * dir / body * 100));
+    const headDown = smooth(L.map(l => (l[0][1] - h0[1]) / body * 100));
+    const wr = L.map(l => mid(P(l, 15), P(l, 16)));
+    const dt = (T[n - 1] / (n - 1)) || 1 / 30;
+    const speed = smooth(wr.map((q, i) => i ? dist(q, wr[i - 1]) / body / dt : 0));
+    speed[0] = speed[1] || 0;
+    const rot = (a, b) => {
+      let prev = null, off = 0;
+      return L.map(l => {
+        // 線の向き（0〜180°）で扱い、AIが左右を取り違えても180°跳ばないようにする
+        const v = ((Math.atan2(l[b][2] - l[a][2], l[b][0] - l[a][0]) * 180 / Math.PI) % 180 + 180) % 180;
+        if (prev != null) { while (v + off - prev > 90) off -= 180; while (v + off - prev < -90) off += 180; }
+        prev = v + off; return v + off;
+      });
+    };
+    let hipR = smooth(med(rot(23, 24))), shR = smooth(med(rot(11, 12)));
+    const hr0 = hipR[0], sr0 = shR[0];
+    hipR = hipR.map(v => v - hr0); shR = shR.map(v => v - sr0);
+    // 腰も肩も投手側へ回るので、それぞれ振り終わりに向かって増える向きを＋にそろえる
+    const sgH = Math.sign(hipR[n - 1]) || 1, sgS = Math.sign(shR[n - 1]) || 1;
+    hipR = hipR.map(v => v * sgH); shR = shR.map(v => v * sgS);
+    const stride = smooth(L.map(l => Math.abs(l[27][0] - l[28][0]) / body * 100));
+
+    let imp = Math.min(1, n - 1);
+    for (let i = 2; i < n - 2; i++) if (speed[i] > speed[imp]) imp = i;
+    const upTo = a => a.slice(0, imp + 1);
+    const sep = hipR.map((v, i) => v - shR[i]);
+    const pct = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+    const charts = [
+      { title: 'ひざの角度', unit: '°', lines: [{ name: '前ひざ', v: kneeF, color: '#1d6fd8' }, { name: '後ろひざ', v: kneeB, color: '#f08c00' }] },
+      { title: 'ひじの角度', unit: '°', lines: [{ name: '前ひじ', v: elbF, color: '#1d6fd8' }, { name: '後ろひじ', v: elbB, color: '#f08c00' }] },
+      { title: '頭の移動', unit: '身長比 %', zero: true, lines: [{ name: '前後（＋は投手側）', v: headFwd, color: '#7b2cbf' }, { name: '上下（＋は下）', v: headDown, color: '#e76f51' }] },
+      { title: '手の速さ', unit: '身長/秒', lines: [{ name: '両手首の中心', v: speed, color: '#2a9d8f' }] },
+      { title: '腰と肩の回転（推定）', unit: '°', zero: true, lines: [{ name: '腰', v: hipR, color: '#d62828' }, { name: '肩', v: shR, color: '#1d3557' }] },
+      { title: '踏み出し幅', unit: '身長比 %', lines: [{ name: '両足首の間', v: stride, color: '#6a994e' }] }
+    ];
+    const metrics = [
+      { k: 'インパクト（推定）', v: fmt(T[imp]), s: '手が一番速くなった瞬間' },
+      { k: '手の最高速度', v: speed[imp].toFixed(1) + ' 身長/秒', s: 'バットを振る速さの目安' },
+      { k: '頭の前への移動', v: pct(headFwd[imp]), s: '構え→インパクト（＋は投手側）' },
+      { k: '頭が後ろへ下がった量', v: pct(Math.min(0, ...upTo(headFwd))), s: 'テイクバック中の最大' },
+      { k: '頭の沈み込み', v: pct(Math.max(0, ...upTo(headDown))), s: '構え→インパクトの最大' },
+      { k: '踏み出し幅', v: Math.max(...stride).toFixed(0) + '%', s: '両足首の間の最大（身長比）' },
+      { k: '前ひざ（インパクト時）', v: kneeF[imp].toFixed(0) + '°', s: '180°に近いほど伸びている' },
+      { k: '後ろひざ（一番曲がった時）', v: Math.min(...upTo(kneeB)).toFixed(0) + '°', s: '構え→インパクト' },
+      { k: '腰の回転（インパクト時）', v: hipR[imp].toFixed(0) + '°', s: '構えからの回転（推定）' },
+      { k: '肩の回転（インパクト時）', v: shR[imp].toFixed(0) + '°', s: '構えからの回転（推定）' },
+      { k: '腰と肩の回転差（最大）', v: Math.max(0, ...upTo(sep)).toFixed(0) + '°', s: '腰が肩より先に回った量（推定・参考値）' }
+    ];
+    return { samples, T, imp, charts, metrics, crop: { ...c } };
+  }
+
+  // 範囲内の任意の時刻の骨格（前後の分析結果から補間）
+  function poseAt(t) {
+    const sm = S.ana && S.ana.samples; if (!sm) return null;
+    if (t <= sm[0].t) return sm[0].lm;
+    if (t >= sm[sm.length - 1].t) return sm[sm.length - 1].lm;
+    let i = 0; while (sm[i + 1].t < t) i++;
+    const a = sm[i], b = sm[i + 1], r = (t - a.t) / (b.t - a.t || 1);
+    return a.lm.map((q, j) => q.map((v, k) => v + (b.lm[j][k] - v) * r));
+  }
+  // 動画上の座標 → (X - tx) * s の位置に骨格を描く
+  function drawSkel(g, lm, tx, ty, s, lw) {
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = lw * 1.9;
+    const seg = () => BONES.forEach(([a, b]) => { g.beginPath(); g.moveTo((lm[a][0] - tx) * s, (lm[a][1] - ty) * s); g.lineTo((lm[b][0] - tx) * s, (lm[b][1] - ty) * s); g.stroke(); });
+    seg(); g.strokeStyle = '#00e5ff'; g.lineWidth = lw; seg();
+    g.fillStyle = '#ffd60a';
+    JOINTS.forEach(i => { g.beginPath(); g.arc((lm[i][0] - tx) * s, (lm[i][1] - ty) * s, lw * 1.15, 0, Math.PI * 2); g.fill(); });
+    g.restore();
+  }
+
+  function renderAnalysis() {
+    const A = S.ana;
+    $('anaSeek').max = A.samples.length - 1;
+    $('metrics').innerHTML = '';
+    A.metrics.forEach(m => {
+      const d = document.createElement('div'); d.className = 'met';
+      d.innerHTML = '<div class="mk"></div><div class="mv"></div><div class="ms"></div>';
+      d.querySelector('.mk').textContent = m.k; d.querySelector('.mv').textContent = m.v; d.querySelector('.ms').textContent = m.s;
+      $('metrics').appendChild(d);
+    });
+    const box = $('charts'); box.innerHTML = '';
+    A.charts.forEach(ch => {
+      const el = document.createElement('div'); el.className = 'chart';
+      el.innerHTML = `<div class="ct">${ch.title} <span>（${ch.unit}）</span></div><canvas></canvas><div class="lg">${ch.lines.map(l => `<span><i style="background:${l.color}"></i>${l.name}</span>`).join('')}</div>`;
+      const cv = el.querySelector('canvas');
+      const pick = ev => {
+        const r = cv.getBoundingClientRect(), fr = (ev.clientX - r.left - 46) / (r.width - 56);
+        setAnaIdx(Math.round(clamp(fr, 0, 1) * (A.samples.length - 1)));
+      };
+      cv.addEventListener('pointerdown', ev => { stopAnaPlay(); cv.setPointerCapture(ev.pointerId); pick(ev); });
+      cv.addEventListener('pointermove', ev => { if (ev.buttons) pick(ev); });
+      box.appendChild(el);
+    });
+  }
+  function setAnaIdx(i) {
+    const A = S.ana; if (!A) return;
+    anaIdx = clamp(i, 0, A.samples.length - 1);
+    $('anaSeek').value = anaIdx;
+    const sm = A.samples[anaIdx], cv = $('anaCanvas');
+    cv.width = sm.view.width; cv.height = sm.view.height;
+    const g = cv.getContext('2d'); g.drawImage(sm.view, 0, 0);
+    drawSkel(g, sm.lm, A.crop.x, A.crop.y, cv.width / A.crop.w, Math.max(3, cv.width / 110));
+    const isImp = anaIdx === A.imp;
+    $('anaTime').textContent = fmt(A.T[anaIdx]) + (isImp ? '　インパクト（推定）' : '');
+    $('anaTime').classList.toggle('imp', isImp);
+    document.querySelectorAll('#charts canvas').forEach((c2, ci) => {
+      const r = c2.getBoundingClientRect(); if (!r.width) return;
+      const d = devicePixelRatio || 1; c2.width = Math.round(r.width * d); c2.height = Math.round(r.height * d);
+      const g2 = c2.getContext('2d'); g2.scale(d, d);
+      drawChart(g2, 0, 0, r.width, r.height, A.charts[ci], A.T, A.imp, anaIdx, 1);
+    });
+  }
+  $('anaSeek').addEventListener('input', () => { stopAnaPlay(); setAnaIdx(+$('anaSeek').value); });
+  $('anaPrev').onclick = () => { stopAnaPlay(); setAnaIdx(anaIdx - 1); };
+  $('anaNext').onclick = () => { stopAnaPlay(); setAnaIdx(anaIdx + 1); };
+  $('anaImp').onclick = () => { stopAnaPlay(); setAnaIdx(S.ana.imp); };
+  $('anaPlay').onclick = () => {
+    if (anaTimer) { stopAnaPlay(); return; }
+    if (anaIdx >= S.ana.samples.length - 1) setAnaIdx(0);
+    $('anaPlay').textContent = '❚❚ 止める';
+    anaTimer = setInterval(() => { if (anaIdx >= S.ana.samples.length - 1) stopAnaPlay(); else setAnaIdx(anaIdx + 1); }, 1000 / 8);
+  };
+  function stopAnaPlay() { if (anaTimer) { clearInterval(anaTimer); anaTimer = null; $('anaPlay').textContent = '▶ スロー再生'; } }
+  window.addEventListener('resize', () => { if (S.step === 4 && S.ana) setAnaIdx(anaIdx); });
+
+  function niceStep(r) { const p = Math.pow(10, Math.floor(Math.log10(r || 1))); const m = r / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+  function drawChart(g, x, y, w, h, ch, T, imp, cur, s) {
+    const L = 46 * s, R = 10 * s, Tp = 8 * s, Bt = 22 * s, pw = w - L - R, ph = h - Tp - Bt, n = T.length;
+    let lo = Infinity, hi = -Infinity;
+    ch.lines.forEach(l => l.v.forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+    if (ch.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+    if (hi - lo < 1e-6) { hi += 1; lo -= 1; }
+    const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+    const X = i => x + L + pw * i / Math.max(1, n - 1), Y = v => y + Tp + ph * (1 - (v - lo) / (hi - lo));
+    g.save();
+    g.font = `${11 * s}px "Hiragino Sans","Noto Sans JP",sans-serif`;
+    g.lineWidth = 1 * s; g.strokeStyle = '#e5e7eb'; g.fillStyle = '#6b7280';
+    const st = niceStep((hi - lo) / 4);
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) {
+      const yy = Y(v); g.beginPath(); g.moveTo(x + L, yy); g.lineTo(x + L + pw, yy); g.stroke();
+      g.fillText(Math.abs(st) >= 1 ? v.toFixed(0) : v.toFixed(1), x + L - 6 * s, yy);
+    }
+    const tmax = T[n - 1] || 1, xs = tmax > 2.5 ? 0.5 : 0.25;
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let tt = 0; tt <= tmax + 1e-6; tt += xs) g.fillText(tt.toFixed(2) + '秒', x + L + pw * tt / tmax, y + Tp + ph + 5 * s);
+    if (lo < 0 && hi > 0) { g.strokeStyle = '#9ca3af'; g.beginPath(); g.moveTo(x + L, Y(0)); g.lineTo(x + L + pw, Y(0)); g.stroke(); }
+    g.strokeStyle = '#e63946'; g.lineWidth = 1.5 * s; g.setLineDash([5 * s, 4 * s]);
+    g.beginPath(); g.moveTo(X(imp), y + Tp); g.lineTo(X(imp), y + Tp + ph); g.stroke(); g.setLineDash([]);
+    ch.lines.forEach(l => {
+      g.strokeStyle = l.color; g.lineWidth = 2.2 * s; g.lineJoin = 'round';
+      g.beginPath(); l.v.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke();
+    });
+    if (cur != null) {
+      g.strokeStyle = 'rgba(20,33,61,.55)'; g.lineWidth = 1.5 * s;
+      g.beginPath(); g.moveTo(X(cur), y + Tp); g.lineTo(X(cur), y + Tp + ph); g.stroke();
+      ch.lines.forEach(l => { g.fillStyle = l.color; g.beginPath(); g.arc(X(cur), Y(l.v[cur]), 4 * s, 0, Math.PI * 2); g.fill(); });
+    }
+    g.restore();
+  }
+
+  // PDF 2ページ目（分析）
+  function buildAnalysisSheet() {
+    const A = S.ana, W = 3508, H = 2480;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    const font = (sz, b) => `${b ? 'bold ' : ''}${sz}px "Hiragino Sans","Noto Sans JP",sans-serif`;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1d3557'; g.fillRect(0, 0, W, 18);
+    g.textBaseline = 'top'; g.fillStyle = '#111'; g.font = font(64, true);
+    g.fillText(($('title').value || 'スイング連続写真') + '　骨格分析', 110, 70);
+    g.fillStyle = '#555'; g.font = font(32);
+    g.fillText('骨格の位置から推定した値です（2Dの映像からの推定）。赤い点線＝インパクト（推定）', 110, 160);
+    g.textAlign = 'right'; g.fillStyle = '#333'; g.font = font(38);
+    g.fillText(`日付：${($('date').value || '').replaceAll('-', '/')}　　名前：${$('name').value || '　　　　　　'}`, W - 110, 92);
+    g.textAlign = 'left';
+    // 主な数値
+    const mx = 110, my = 250, mw = 960, rh = (H - my - 80) / A.metrics.length;
+    g.fillStyle = '#f4f6f9'; g.fillRect(mx, my, mw, H - my - 80);
+    A.metrics.forEach((m, i) => {
+      const y = my + i * rh;
+      if (i) { g.strokeStyle = '#dde2ea'; g.lineWidth = 2; g.beginPath(); g.moveTo(mx + 30, y); g.lineTo(mx + mw - 30, y); g.stroke(); }
+      g.fillStyle = '#555'; g.font = font(30, true); g.fillText(m.k, mx + 40, y + 22);
+      g.fillStyle = '#14213d'; g.font = font(56, true); g.fillText(m.v, mx + 40, y + 62);
+      g.fillStyle = '#888'; g.font = font(24); g.textAlign = 'right'; g.fillText(m.s, mx + mw - 40, y + 96); g.textAlign = 'left';
+    });
+    // グラフ 2列×3段
+    const gx = 1150, gy = 250, gw = W - gx - 110, gh = H - gy - 80, cw = (gw - 60) / 2, chh = (gh - 100) / 3;
+    A.charts.forEach((ch, i) => {
+      const x = gx + (i % 2) * (cw + 60), y = gy + Math.floor(i / 2) * (chh + 50);
+      g.strokeStyle = '#dde2ea'; g.lineWidth = 3; roundRect(g, x, y, cw, chh, 20); g.stroke();
+      g.fillStyle = '#111'; g.font = font(38, true); g.fillText(ch.title, x + 30, y + 24);
+      g.fillStyle = '#888'; g.font = font(28); g.fillText(`（${ch.unit}）`, x + 34 + g.measureText(ch.title).width * 38 / 28, y + 32);
+      let lx = x + cw - 30; g.font = font(28, true); g.textAlign = 'right';
+      [...ch.lines].reverse().forEach(l => {
+        g.fillStyle = '#444'; g.fillText(l.name, lx, y + 30); const tw = g.measureText(l.name).width;
+        g.fillStyle = l.color; g.fillRect(lx - tw - 56, y + 44, 44, 8); lx -= tw + 90;
+      });
+      g.textAlign = 'left';
+      drawChart(g, x + 10, y + 90, cw - 30, chh - 110, ch, A.T, A.imp, null, 2.6);
+    });
+    return cv;
+  }
+
+  // ================= 5 仕上げ =================
   document.querySelectorAll('#countChips .chip').forEach(c => c.onclick = () => {
     if (+c.dataset.n === S.count) return;
     if (S.frames.some(f => f.memo) && !confirm('コマ数を変えると、書いたメモは消えます。よろしいですか？')) return;
@@ -753,6 +1146,8 @@
   };
   ['title', 'name', 'date'].forEach(id => $(id).addEventListener('input', scheduleSheet));
   $('memo').addEventListener('change', scheduleSheet);
+  $('anaPage').addEventListener('change', scheduleSheet);
+  $('skel').addEventListener('change', () => { if (S.frames.length) { renderFrames(); scheduleSheet(); } });
 
   function cropRect() { return S.crop || { x: 0, y: 0, w: video.videoWidth, h: video.videoHeight }; }
 
@@ -802,8 +1197,7 @@
         <div class="nudge"><button data-d="-1" aria-label="1コマ前へ">‹ 前</button><button data-d="1" aria-label="1コマ後へ">後 ›</button></div>
         <textarea placeholder="メモ（例：頭が動いている）" maxlength="60"></textarea>`;
       const thumb = document.createElement('canvas');
-      thumb.width = f.canvas.width; thumb.height = f.canvas.height;
-      thumb.getContext('2d').drawImage(f.canvas, 0, 0);
+      paintThumb(thumb, f);
       el.querySelector('.ph').prepend(thumb);
       const ta = el.querySelector('textarea'); ta.value = f.memo;
       ta.addEventListener('input', () => { f.memo = ta.value; scheduleSheet(); });
@@ -811,12 +1205,16 @@
         const nt = clamp(f.t + (+b.dataset.d) * STEP_SEC, 0, video.duration);
         if (nt === f.t) return;
         f.t = nt; f.canvas = await capture(nt);
-        thumb.width = f.canvas.width; thumb.height = f.canvas.height;
-        thumb.getContext('2d').drawImage(f.canvas, 0, 0);
+        paintThumb(thumb, f);
         refreshTimes(); scheduleSheet();
       });
       box.appendChild(el);
     });
+  }
+  function paintThumb(cv, f) {
+    cv.width = f.canvas.width; cv.height = f.canvas.height;
+    const g = cv.getContext('2d'); g.drawImage(f.canvas, 0, 0);
+    if (useSkel()) { const lm = poseAt(f.t), c = cropRect(); if (lm) drawSkel(g, lm, c.x, c.y, cv.width / c.w, Math.max(2.5, cv.width / 90)); }
   }
   function refreshTimes() {
     const t0 = S.frames[0].t;
@@ -830,6 +1228,9 @@
     S.sheet = buildSheet(S.frames, cropRect().w / cropRect().h);
     S.sheetURL = S.sheet.toDataURL('image/jpeg', 0.9);
     $('prev4').src = S.sheetURL;
+    const p2 = !!(S.ana && $('anaPage').checked);
+    S.anaURL = p2 ? buildAnalysisSheet().toDataURL('image/jpeg', 0.9) : '';
+    $('prev4b').classList.toggle('hidden', !p2); if (p2) $('prev4b').src = S.anaURL;
   }
 
   function buildSheet(frames, aspect) {
@@ -860,11 +1261,23 @@
       if (!best || w * h > best.w * best.h) best = { cols, cw, w, h };
     }
     const { cols, cw, w, h } = best;
+    let impFrame = -1;
+    if (S.ana) { const it = S.ana.samples[S.ana.imp].t; let bd = 1e9; frames.forEach((f, i) => { const d = Math.abs(f.t - it); if (d < bd) { bd = d; impFrame = i; } }); }
 
     frames.forEach((f, i) => {
       const x = mx + (i % cols) * (cw + gap) + (cw - w) / 2;
       const y = top + Math.floor(i / cols) * (h + memoH + gap);
       g.drawImage(f.canvas, x, y, w, h);
+      if (useSkel()) {
+        const lm = poseAt(f.t), c = cropRect();
+        if (lm) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); drawSkel(g, lm, c.x, c.y, w / c.w, Math.max(4, w / 85)); g.restore(); }
+      }
+      if (S.ana && i === impFrame) {
+        g.font = font(30, true); const lbl = 'インパクト（推定）', tw = g.measureText(lbl).width;
+        g.fillStyle = '#e63946'; roundRect(g, x + w - tw - 40, y + 12, tw + 28, 56, 10); g.fill();
+        g.fillStyle = '#fff'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(lbl, x + w - 26, y + 41);
+        g.textAlign = 'left'; g.textBaseline = 'top';
+      }
       g.strokeStyle = '#999'; g.lineWidth = 3; g.strokeRect(x, y, w, h);
       g.fillStyle = '#1d3557'; roundRect(g, x + 12, y + 12, 80, 68, 12); g.fill();
       g.fillStyle = '#fff'; g.font = font(40, true); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -913,32 +1326,37 @@
     $('prev5').src = S.sheetURL;
     $('fname').textContent = fileBase() + '.pdf';
     $('savedBox').classList.toggle('hidden', !S.saved);
-    S.pdfBlob = makePdf(S.sheetURL, S.sheet.width, S.sheet.height, $('title').value || 'スイング連続写真');
+    const pages = [S.sheetURL];
+    $('prev5b').classList.toggle('hidden', !S.anaURL);
+    if (S.anaURL) { pages.push(S.anaURL); $('prev5b').src = S.anaURL; }
+    S.pdfBlob = makePdf(pages, $('title').value || 'スイング連続写真');
   }
-  // JPEG画像1枚をA4横いっぱいに置いたPDFを作る（外部ライブラリ不要）
-  function makePdf(jpegDataURL, w, h, title) {
-    const bin = atob(jpegDataURL.split(',')[1]), img = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
-    let hexTitle = 'FEFF';
-    for (const ch of title) { const c = ch.charCodeAt(0); hexTitle += c.toString(16).padStart(4, '0').toUpperCase(); }
+  // JPEG画像をA4横のページいっぱいに置いたPDFを作る（1枚＝1ページ、外部ライブラリ不要）
+  function makePdf(urls, title) {
     const enc = new TextEncoder(), parts = [], offs = [];
     let len = 0;
     const push = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
-    const content = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
-    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
     const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n${body}\nendobj\n`); };
+    let hexTitle = 'FEFF';
+    for (const ch of title) hexTitle += ch.charCodeAt(0).toString(16).padStart(4, '0').toUpperCase();
+    const N = urls.length, info = 3 + N * 3, content = 'q 842 0 0 595 0 0 cm /Im0 Do Q';
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
     obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
-    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-    obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
-    offs[4] = len;
-    push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
-    push(img); push('\nendstream\nendobj\n');
-    obj(5, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
-    obj(6, `<< /Title <${hexTitle}> /Creator (Swing Sequence Maker) >>`);
+    obj(2, `<< /Type /Pages /Kids [${urls.map((_, i) => (3 + i * 3) + ' 0 R').join(' ')}] /Count ${N} >>`);
+    urls.forEach((u, i) => {
+      const b = 3 + i * 3, bin = atob(u.split(',')[1]), img = new Uint8Array(bin.length);
+      for (let k = 0; k < bin.length; k++) img[k] = bin.charCodeAt(k);
+      obj(b, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 ${b + 1} 0 R >> >> /Contents ${b + 2} 0 R >>`);
+      offs[b + 1] = len;
+      push(`${b + 1} 0 obj\n<< /Type /XObject /Subtype /Image /Width 3508 /Height 2480 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
+      push(img); push('\nendstream\nendobj\n');
+      obj(b + 2, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+    });
+    obj(info, `<< /Title <${hexTitle}> /Creator (Swing Sequence Maker) >>`);
     const xref = len;
-    let x = 'xref\n0 7\n0000000000 65535 f \n';
-    for (let n = 1; n <= 6; n++) x += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
-    push(x + `trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    let x = `xref\n0 ${info + 1}\n0000000000 65535 f \n`;
+    for (let n = 1; n <= info; n++) x += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
+    push(x + `trailer\n<< /Size ${info + 1} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF`);
     return new Blob(parts, { type: 'application/pdf' });
   }
   function thumbURL() {
@@ -966,10 +1384,10 @@
   $('printBtn').onclick = () => {
     const w = window.open('', '_blank');
     if (!w) { alert('ポップアップを許可してください。'); return; }
-    w.document.write(`<html><head><title>${fileBase()}</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:100%;display:block}</style></head><body><img src="${S.sheetURL}" onload="setTimeout(()=>print(),300)"></body></html>`);
+    w.document.write(`<html><head><title>${fileBase()}</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:100%;display:block}</style></head><body><img src="${S.sheetURL}">${S.anaURL ? `<img src="${S.anaURL}" style="page-break-before:always">` : ''}<script>window.onload=()=>setTimeout(()=>print(),400)<\/script></body></html>`);
     w.document.close();
   };
-  $('back5').onclick = () => goStep(4);
+  $('back5').onclick = () => goStep(5);
   $('newOne').onclick = () => { $('file').value = ''; S.maxStep = 1; goStep(1); $('file').click(); };
 
   // ================= 保存した資料 =================
